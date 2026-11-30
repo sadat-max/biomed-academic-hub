@@ -1,3 +1,5 @@
+import profilePhoto from '../assets/profile.webp';
+import { usePrefValue } from '../data/hooks';
 import { cx } from './ui';
 
 /** Logo mark: graduation-cap rhombus over an ECG trace, terminated by circuit nodes. */
@@ -110,5 +112,15 @@ export function LevelArt({ level, className }: { level: string; className?: stri
         <rect x="80" y="18" width="30" height="44" rx="5" /><path d="M86 28 h18 M86 36 h18 M86 44 h10" />
       </g>
     </svg>
+  );
+}
+
+/** Profile photo. Uses a photo saved in Settings (stored locally), otherwise the bundled portrait. */
+export function ProfileAvatar({ size = 32, className }: { size?: number; className?: string }) {
+  const custom = usePrefValue<string>('profilePhoto', '');
+  const name = usePrefValue<string>('profileName', 'Eng. Sadati');
+  return (
+    <img src={custom || profilePhoto} alt={`${name} profile photo`} width={size} height={size} draggable={false}
+      className={cx('shrink-0 rounded-full object-cover ring-2 ring-white/80 dark:ring-cyan-300/40', className)} style={{ width: size, height: size }} />
   );
 }

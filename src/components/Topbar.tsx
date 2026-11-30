@@ -13,6 +13,7 @@ import { useTheme } from '../lib/theme';
 import { Badge, cx, IconButton, timeAgo } from './ui';
 import { motion } from 'framer-motion';
 import { ALL_NAV_ITEMS } from './Sidebar';
+import { ProfileAvatar } from './Brand';
 import { LayoutGrid, Microscope, Compass } from 'lucide-react';
 
 function useOutside(open: boolean, close: () => void) {
@@ -387,17 +388,17 @@ export function Topbar({ onMenu }: { onMenu: () => void }) {
         <Dropdown open={menu === 'profile'} setOpen={setM('profile')} width="w-64" button={
           <button type="button" onClick={() => setMenu(menu === 'profile' ? '' : 'profile')} aria-label="Profile menu" aria-haspopup="menu"
             className="flex items-center gap-2 rounded-full p-1 transition hover:bg-white/70 focus-ring dark:hover:bg-white/[.07] 2xl:pr-3">
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-gradient-to-br from-[#006BFF] via-[#7C3AED] to-[#00BFE8] text-xs font-bold text-white ring-2 ring-white/80 dark:ring-cyan-300/30">
-              {profileName.replace(/^Eng\.?\s*/i, '').slice(0, 2).toUpperCase()}
-            </span>
+            <ProfileAvatar size={34} />
             <span className="hidden text-left leading-tight 2xl:block">
               <span className="block text-xs font-semibold text-ink dark:text-white">{profileName}</span>
               <span className="block text-[10px] text-slate-500">{profileRole}</span>
             </span>
           </button>}>
           <div className="border-b border-[color:var(--glass-border)] px-4 py-3 ">
-            <div className="text-sm font-semibold dark:text-white">{profileName}</div>
-            <div className="text-xs text-slate-500">{profileRole}</div>
+            <div className="flex items-center gap-3">
+              <ProfileAvatar size={44} />
+              <div className="min-w-0"><div className="truncate text-sm font-semibold dark:text-white">{profileName}</div><div className="truncate text-xs text-slate-500">{profileRole}</div></div>
+            </div>
           </div>
           <div className="p-1.5" role="menu">
             {([

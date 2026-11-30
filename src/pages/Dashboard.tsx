@@ -315,8 +315,8 @@ function Hero({ onExplore, onPlan, courses, percent, topics }: { onExplore: () =
 
         <div className="relative min-h-0 sm:min-h-[260px]">
           <div data-depth="-14" className="relative overflow-hidden rounded-[22px] ring-1 ring-black/5 shadow-[0_30px_60px_-30px_rgba(0,40,120,.55)] dark:shadow-[0_30px_80px_-30px_rgba(0,229,255,.35)] dark:ring-cyan-300/15 lg:[mask-image:linear-gradient(to_right,transparent,black_14%)] lg:rounded-r-[22px] lg:ring-0">
-            <img src={heroSm} srcSet={`${heroSm} 720w, ${heroLg} 1200w`} sizes="(min-width: 1024px) 45vw, 90vw" width={1200} height={825}
-              alt="Illustration of a futuristic biomedical engineering laboratory with an MRI/CT scanner, patient monitor showing ECG, SpO2 and respiration traces, infusion pumps and an anatomical display"
+            <img src={heroSm} srcSet={`${heroSm} 720w, ${heroLg} 1200w`} sizes="(min-width: 1024px) 45vw, 90vw" width={1200} height={600}
+              alt="Futuristic biomedical imaging laboratory with an MRI scanner, patient monitor showing ECG and vital signs, infusion pumps, a ventilator, ultrasound and anatomical displays"
               className="block h-auto w-full select-none" draggable={false} fetchPriority="high" />
             <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#030711]/40 via-transparent to-transparent" />
           </div>

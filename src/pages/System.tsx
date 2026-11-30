@@ -1,3 +1,4 @@
+import { ProfileAvatar } from '../components/Brand';
 import { useEffect, useRef, useState } from 'react';
 import { DatabaseBackup, Download, FileJson, HardDrive, Moon, Plus, RefreshCcw, Settings, Sun, Trash2, Upload, UserRound } from 'lucide-react';
 import { useSources, usePrefValue } from '../data/hooks';
@@ -95,6 +96,15 @@ export function ImportPage() {
   );
 }
 
+/** Centre-crop an image file to a square WebP data URL. */
+async function squareThumb(file: File, size: number): Promise<string> {
+  const bmp = await createImageBitmap(file);
+  const side = Math.min(bmp.width, bmp.height);
+  const c = document.createElement('canvas'); c.width = size; c.height = size;
+  c.getContext('2d')!.drawImage(bmp, (bmp.width - side) / 2, (bmp.height - side) / 2, side, side, 0, 0, size, size);
+  return c.toDataURL('image/webp', 0.85);
+}
+
 export function SettingsPage() {
   const { theme, set } = useTheme();
   const name = usePrefValue('profileName', 'Eng. Sadati');
@@ -115,6 +125,21 @@ export function SettingsPage() {
         <Card className="pb-5">
           <CardHeader title="Profile" icon={<UserRound size={16} />} />
           <div className="mt-4 grid gap-4 px-5">
+            <div className="flex flex-wrap items-center gap-4">
+              <ProfileAvatar size={72} />
+              <div className="flex flex-wrap gap-2">
+                <label className="inline-flex h-8 cursor-pointer items-center gap-2 rounded-[14px] border border-[color:var(--glass-border)] px-3 text-xs font-semibold text-slate-700 transition hover:border-blue-400/60 focus-within:ring-2 focus-within:ring-cyan-500 dark:text-slate-100">
+                  <Upload size={13} />Change photo
+                  <input type="file" accept="image/*" className="sr-only" aria-label="Upload profile photo" onChange={async (e) => {
+                    const f = e.target.files?.[0]; e.target.value = '';
+                    if (!f) return;
+                    try { await setPref('profilePhoto', await squareThumb(f, 256)); toast('Profile photo updated'); } catch { toast('Could not read that image', 'err'); }
+                  }} />
+                </label>
+                <Button size="sm" variant="ghost" onClick={() => { setPref('profilePhoto', ''); toast('Default photo restored'); }}>Use default photo</Button>
+              </div>
+              <p className="w-full text-[11px] text-slate-500">Photos you upload stay in this browser and are included in backups.</p>
+            </div>
             <Field label="Display name"><Input defaultValue={name} key={name} onBlur={(e) => setPref('profileName', e.target.value || 'Eng. Sadati')} /></Field>
             <Field label="Role / title"><Input defaultValue={role} key={role} onBlur={(e) => setPref('profileRole', e.target.value)} /></Field>
             <p className="text-xs text-slate-500">Professional focus: Biomedical Engineering, Clinical Engineering, Medical Instrumentation and Healthcare Technology Management.</p>
