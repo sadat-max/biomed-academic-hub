@@ -5,3 +5,4 @@ e2e-shots/
 .env*
 .firebase/
 .firebaserc
+tsconfig.tsbuildinfo

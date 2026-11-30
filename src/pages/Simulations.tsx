@@ -24,8 +24,8 @@ function OhmsLaw() {
         <div className="space-y-4">
           <Slider label="Supply voltage V" value={v} min={0} max={24} step={0.5} unit="V" onChange={setV} />
           <Slider label="Resistance R" value={r} min={10} max={2000} step={10} unit="Ω" onChange={setR} />
-          <div className="rounded-xl bg-slate-50 p-3 text-center dark:bg-night-800"><Tex latex={`I = \\dfrac{V}{R} = \\dfrac{${v}}{${r}} = ${(i * 1000).toFixed(2)}\\,\\text{mA}`} block /></div>
-          <div className="rounded-xl bg-slate-50 p-3 text-center dark:bg-night-800"><Tex latex={`P = VI = ${(p * 1000).toFixed(1)}\\,\\text{mW}`} block /></div>
+          <div className="rounded-xl bg-slate-50 p-3 text-center dark:bg-white/[.04]"><Tex latex={`I = \\dfrac{V}{R} = \\dfrac{${v}}{${r}} = ${(i * 1000).toFixed(2)}\\,\\text{mA}`} block /></div>
+          <div className="rounded-xl bg-slate-50 p-3 text-center dark:bg-white/[.04]"><Tex latex={`P = VI = ${(p * 1000).toFixed(1)}\\,\\text{mW}`} block /></div>
         </div>
         <svg viewBox="0 0 260 180" className="w-full text-slate-700 dark:text-slate-200" role="img" aria-label="Series circuit diagram">
           <g fill="none" stroke="currentColor" strokeWidth="2">
@@ -59,7 +59,7 @@ function RC() {
         <div className="space-y-4">
           <Slider label="R" value={r} min={1} max={100} unit="kΩ" onChange={setR} />
           <Slider label="C" value={c} min={1} max={1000} unit="µF" onChange={setC} />
-          <div className="rounded-xl bg-slate-50 p-3 text-center dark:bg-night-800"><Tex latex={`\\tau = RC = ${tau.toFixed(3)}\\,\\text{s}`} block /></div>
+          <div className="rounded-xl bg-slate-50 p-3 text-center dark:bg-white/[.04]"><Tex latex={`\\tau = RC = ${tau.toFixed(3)}\\,\\text{s}`} block /></div>
         </div>
         <svg viewBox="0 0 270 160" className="w-full" role="img" aria-label="RC charging curve">
           <line x1="0" y1="140" x2="265" y2="140" stroke="#94a3b8" /><line x1="0" y1="20" x2="265" y2="20" stroke="#94a3b8" strokeDasharray="3 3" />

@@ -78,6 +78,15 @@ Each course is data, not a page. To develop one:
 
 Useful ids: courses use their code in lower case (`bet-05111`), levels are `level-4/5/6`, Level 6 semesters are `l6-sem-1` and `l6-sem-2`.
 
+## Interface design (Kinetic Glass)
+
+- **Tokens** live as CSS variables in `src/styles/index.css` (`:root` for light, `.dark` for dark) plus the `night`, `neon` and `frost` colours in `tailwind.config.js`.
+- **Surfaces:** `Card` (`src/components/ui.tsx`) is frosted glass with a cursor spotlight. Pass `tilt` for the 3D hover tilt, `glow` to pick the edge colour, or `solid` for calm opaque reading surfaces (lessons, labs, equipment, course fields).
+- **Pointer effects:** one tracker in `src/lib/pointer.ts` writes CSS variables on the hovered card. Elements with `data-depth="N"` inside a `.tilt` or `.parallax` element move with the cursor. Nothing runs on touch screens or with reduced motion, and weaker devices get a lighter blur.
+- **Navigation:** the floating pill nav (`Topbar.tsx`) uses a Framer Motion `layoutId` indicator. "Research" opens Reference Materials, "Curriculum" opens the Curriculum Explorer and "Resources" opens the Library.
+- **Hero artwork:** `src/assets/hero-lab*.webp` is rendered from `scripts/art/hero-lab.svg` with `node scripts/art/render.mjs` (then converted to WebP). Replace the WebP files to use a photograph instead.
+- **Visual review:** `npm run build && node scripts/shots.mjs shots / /courses` saves desktop and mobile screenshots in both themes and reports any horizontal overflow.
+
 ## Project structure
 
 ```

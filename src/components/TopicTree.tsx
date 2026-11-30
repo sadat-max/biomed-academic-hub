@@ -81,8 +81,8 @@ export function TopicTree({ course, topics, lessons, editable = true }: { course
     const ls = lessons.filter((l) => l.topicId === t.id && (showArchived || !l.archived)).sort((a, b) => a.order - b.order);
     const isCol = collapsed[t.id];
     return (
-      <div id={t.id} className={cx(depth === 0 && 'rounded-2xl border border-slate-200 bg-white dark:border-night-700 dark:bg-night-850', t.archived && 'opacity-60')}>
-        <div className={cx('group flex flex-wrap items-start gap-2 px-3 py-2.5', depth > 0 && 'border-t border-slate-100 dark:border-night-700')} style={{ paddingLeft: 12 + depth * 22 }}>
+      <div id={t.id} className={cx(depth === 0 && 'glass rounded-[20px]', t.archived && 'opacity-60')}>
+        <div className={cx('group flex flex-wrap items-start gap-2 px-3 py-2.5', depth > 0 && 'border-t border-slate-100 dark:border-white/[.08]')} style={{ paddingLeft: 12 + depth * 22 }}>
           <button type="button" onClick={() => setCollapsed((s) => ({ ...s, [t.id]: !isCol }))} aria-label={isCol ? 'Expand' : 'Collapse'} className={cx('mt-0.5 rounded p-0.5 text-slate-400 focus-ring', !(subs.length + ls.length) && 'invisible')}>
             <ChevronRight size={16} className={cx('transition', !isCol && 'rotate-90')} />
           </button>
@@ -120,7 +120,7 @@ export function TopicTree({ course, topics, lessons, editable = true }: { course
         {!isCol && (
           <>
             {ls.map((l) => (
-              <div key={l.id} className="group flex items-center gap-2 border-t border-slate-100 py-2 pr-3 dark:border-night-700" style={{ paddingLeft: 12 + (depth + 1) * 22 + 28 }}>
+              <div key={l.id} className="group flex items-center gap-2 border-t border-slate-100 py-2 pr-3 dark:border-white/[.08]" style={{ paddingLeft: 12 + (depth + 1) * 22 + 28 }}>
                 <BookOpen size={14} className={l.completed ? 'text-emerald-500' : 'text-slate-400'} />
                 <Link to={`/courses/${course.id}/lessons/${l.id}`} className="min-w-0 flex-1 truncate text-sm font-medium hover:text-blue-600">{l.title}</Link>
                 <Badge tone={l.status === 'published' ? 'emerald' : l.status === 'review' ? 'amber' : 'slate'}>{l.status === 'published' ? 'Ready' : l.status === 'review' ? 'Review' : 'Draft'}</Badge>

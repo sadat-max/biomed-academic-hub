@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1100" width="1600" height="1100">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#050b1c"/><stop offset=".62" stop-color="#0a1836"/><stop offset="1" stop-color="#040915"/></linearGradient>
+    <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b1a3a"/><stop offset="1" stop-color="#02060f"/></linearGradient>
+    <radialGradient id="glowC" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#00e5ff" stop-opacity=".55"/><stop offset="1" stop-color="#00e5ff" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glowV" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#a855f7" stop-opacity=".45"/><stop offset="1" stop-color="#a855f7" stop-opacity="0"/></radialGradient>
+    <radialGradient id="glowB" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#007bff" stop-opacity=".5"/><stop offset="1" stop-color="#007bff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="gantry" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8f1ff"/><stop offset=".45" stop-color="#b7c9e6"/><stop offset="1" stop-color="#5d7299"/></linearGradient>
+    <linearGradient id="gantrySide" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8da2c6"/><stop offset="1" stop-color="#3b4d70"/></linearGradient>
+    <radialGradient id="bore" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#00131f"/><stop offset=".7" stop-color="#002a3e"/><stop offset=".92" stop-color="#00e5ff" stop-opacity=".9"/><stop offset="1" stop-color="#7ff3ff"/></radialGradient>
+    <linearGradient id="table" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dbe7fb"/><stop offset="1" stop-color="#7d90b4"/></linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#031527"/><stop offset="1" stop-color="#020b16"/></linearGradient>
+    <linearGradient id="holo" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00e5ff" stop-opacity=".0"/><stop offset=".2" stop-color="#00e5ff" stop-opacity=".18"/><stop offset="1" stop-color="#a855f7" stop-opacity=".08"/></linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bff6ff" stop-opacity=".55"/><stop offset="1" stop-color="#00e5ff" stop-opacity="0"/></linearGradient>
+    <linearGradient id="trail" x1="0" x2="1"><stop offset="0" stop-color="#00e5ff" stop-opacity="0"/><stop offset=".5" stop-color="#00e5ff"/><stop offset="1" stop-color="#a855f7" stop-opacity="0"/></linearGradient>
+    <filter id="blur8"><feGaussianBlur stdDeviation="8"/></filter>
+    <filter id="blur24"><feGaussianBlur stdDeviation="24"/></filter>
+    <filter id="blur60"><feGaussianBlur stdDeviation="60"/></filter>
+    <filter id="soft"><feGaussianBlur stdDeviation="1.2"/></filter>
+    <pattern id="tiles" width="80" height="80" patternUnits="userSpaceOnUse"><path d="M80 0H0v80" fill="none" stroke="#1d4f8f" stroke-opacity=".35" stroke-width="1.2"/></pattern>
+    <pattern id="hex" width="42" height="36.4" patternUnits="userSpaceOnUse"><path d="M10.5 0h21L42 18.2 31.5 36.4h-21L0 18.2z" fill="none" stroke="#3b82f6" stroke-opacity=".16"/></pattern>
+    <clipPath id="floorClip"><path d="M0 760H1600V1100H0z"/></clipPath>
+  </defs>
+
+  <!-- Room -->
+  <rect width="1600" height="1100" fill="url(#wall)"/>
+  <rect width="1600" height="760" fill="url(#hex)" opacity=".8"/>
+  <!-- wall panels -->
+  <g stroke="#1e3a6b" stroke-opacity=".7" fill="none" stroke-width="2">
+    <path d="M120 120h420v560H120zM1080 90h420v600H1080z"/>
+  </g>
+  <!-- ceiling light strips -->
+  <g>
+    <path d="M200 40h1200" stroke="#bff6ff" stroke-width="6" stroke-linecap="round" opacity=".85"/>
+    <path d="M200 40h1200" stroke="#00e5ff" stroke-width="30" stroke-linecap="round" opacity=".25" filter="url(#blur24)"/>
+    <path d="M520 40L420 760M1080 40l100 720" stroke="#00e5ff" stroke-opacity=".08" stroke-width="2"/>
+  </g>
+  <!-- ambient glows -->
+  <ellipse cx="800" cy="520" rx="520" ry="300" fill="url(#glowB)" filter="url(#blur60)"/>
+  <ellipse cx="1340" cy="360" rx="320" ry="260" fill="url(#glowV)" filter="url(#blur60)"/>
+  <ellipse cx="300" cy="400" rx="260" ry="240" fill="url(#glowC)" filter="url(#blur60)" opacity=".7"/>
+
+  <!-- Floor -->
+  <rect y="760" width="1600" height="340" fill="url(#floor)"/>
+  <g clip-path="url(#floorClip)" opacity=".9">
+    <g transform="translate(800 760) scale(1 .32) translate(-800 0)"><rect x="-800" y="0" width="3200" height="1200" fill="url(#tiles)"/></g>
+    <path d="M800 760L-400 1100M800 760L200 1100M800 760L800 1100M800 760L1400 1100M800 760L2000 1100" stroke="#1d4f8f" stroke-opacity=".35" stroke-width="1.4"/>
+  </g>
+  <path d="M0 760H1600" stroke="#00e5ff" stroke-opacity=".5" stroke-width="2"/>
+  <ellipse cx="800" cy="900" rx="560" ry="70" fill="#00e5ff" opacity=".10" filter="url(#blur24)"/>
+
+  <!-- Anatomical holographic wall display (left) -->
+  <g transform="translate(150 150)">
+    <rect width="360" height="500" rx="18" fill="url(#screen)" stroke="#00e5ff" stroke-opacity=".55" stroke-width="2"/>
+    <rect width="360" height="500" rx="18" fill="url(#holo)"/>
+    <text x="22" y="36" fill="#7ff3ff" font-family="Arial, sans-serif" font-size="15" letter-spacing="3" opacity=".85">ANATOMY · CARDIOVASCULAR</text>
+    <g transform="translate(180 260)" fill="none" stroke="#7ff3ff" stroke-width="2" opacity=".85">
+      <!-- body silhouette -->
+      <circle cx="0" cy="-170" r="30"/>
+      <path d="M-14 -140v14M14 -140v14"/>
+      <path d="M-62 -122c-24 8-34 22-40 50l-20 120c-3 16 12 20 16 6l26-104M62 -122c24 8 34 22 40 50l20 120c3 16-12 20-16 6l-26-104"/>
+      <path d="M-62 -122h124l-6 140c0 22-6 40-12 56l-8 130h-28l-10-118h-4l-10 118h-28l-8-130c-6-16-12-34-12-56z"/>
+      <!-- ribs -->
+      <g stroke-opacity=".45" stroke-width="1.4"><path d="M-44 -96q44 18 88 0M-46 -78q46 18 92 0M-46 -60q46 16 92 0M-44 -42q44 14 88 0"/><path d="M0 -120v110"/></g>
+      <!-- vessels -->
+      <g stroke="#ff4d8d" stroke-opacity=".7" stroke-width="1.6"><path d="M6 -70c10 30 10 80 8 120M-6 -70c-12 30-10 80-8 120M10 -100c26 0 44 10 54 30M-10 -100c-26 0-44 10-54 30"/></g>
+      <!-- heart -->
+      <path d="M8 -78c10-16 34-10 30 10-4 18-22 30-30 38-8-8-26-20-30-38-4-20 20-26 30-10z" fill="#ff2d75" fill-opacity=".55" stroke="#ff8fb5"/>
+      <circle cx="8" cy="-60" r="34" stroke="#ff4d8d" stroke-opacity=".35"/>
+      <circle cx="8" cy="-60" r="52" stroke="#ff4d8d" stroke-opacity=".15"/>
+    </g>
+    <!-- callouts -->
+    <g stroke="#00e5ff" stroke-opacity=".6" fill="none"><path d="M226 200h70v-30h44"/><path d="M150 330h-80v40h-44"/></g>
+    <g fill="#9bdcff" font-family="Arial, sans-serif" font-size="12" opacity=".85"><text x="250" y="160">LV 62%</text><text x="24" y="392">BP 118/76</text></g>
+    <g fill="#00e5ff" opacity=".7"><rect x="22" y="452" width="120" height="6" rx="3"/><rect x="22" y="466" width="80" height="6" rx="3" fill="#a855f7"/><rect x="200" y="452" width="138" height="20" rx="6" fill="none" stroke="#00e5ff"/></g>
+  </g>
+
+  <!-- MRI / CT gantry (centre) -->
+  <g transform="translate(800 520)">
+    <ellipse cx="0" cy="250" rx="380" ry="40" fill="#000" opacity=".45" filter="url(#blur24)"/>
+    <!-- side depth -->
+    <circle cx="10" cy="-6" r="262" fill="url(#gantrySide)"/>
+    <circle cx="-30" cy="0" r="262" fill="url(#gantry)"/>
+    <circle cx="-30" cy="0" r="262" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width="3"/>
+    <circle cx="-30" cy="0" r="214" fill="none" stroke="#9fb3d6" stroke-width="10"/>
+    <circle cx="-30" cy="0" r="158" fill="url(#bore)"/>
+    <circle cx="-30" cy="0" r="158" fill="none" stroke="#00e5ff" stroke-width="6" opacity=".9"/>
+    <circle cx="-30" cy="0" r="176" fill="none" stroke="#00e5ff" stroke-width="22" opacity=".35" filter="url(#blur8)"/>
+    <circle cx="-30" cy="0" r="120" fill="none" stroke="#00e5ff" stroke-opacity=".25" stroke-dasharray="4 10"/>
+    <!-- brand-free control strip -->
+    <rect x="-150" y="-236" width="240" height="14" rx="7" fill="#0b1a36" opacity=".85"/>
+    <rect x="-140" y="-232" width="70" height="6" rx="3" fill="#00e5ff"/>
+    <rect x="-60" y="-232" width="40" height="6" rx="3" fill="#a855f7"/>
+    <!-- patient table -->
+    <path d="M-30 70H560l40 22H20z" fill="url(#table)"/>
+    <path d="M20 92H600v22H20z" fill="#5d7299"/>
+    <path d="M40 114h520l-30 150H90z" fill="#2b3c5f"/>
+    <path d="M-30 70h590" stroke="#00e5ff" stroke-width="2" opacity=".8"/>
+    <rect x="180" y="40" width="300" height="30" rx="15" fill="#e8f1ff" opacity=".9"/>
+    <ellipse cx="470" cy="50" rx="34" ry="18" fill="#d4e2f8"/>
+  </g>
+
+  <!-- scan beam -->
+  <path d="M770 380L700 760H840z" fill="url(#beam)" opacity=".25"/>
+
+  <!-- Patient monitor (right) -->
+  <g transform="translate(1110 160)">
+    <path d="M190 -8v-60h200" stroke="#7d90b4" stroke-width="12" fill="none"/>
+    <rect x="-8" y="-8" width="396" height="316" rx="24" fill="#c9d6ec"/>
+    <rect width="380" height="300" rx="18" fill="url(#screen)"/>
+    <rect width="380" height="300" rx="18" fill="none" stroke="#00e5ff" stroke-opacity=".45" stroke-width="2"/>
+    <!-- ECG -->
+    <text x="18" y="30" fill="#00e6a0" font-family="Arial, sans-serif" font-size="13" letter-spacing="2">ECG II</text>
+    <path transform="translate(18 0) scale(.56 1) translate(-18 0)" d="M18 80h40l8-6 8 6h18l6 10 10-52 10 62 8-20h46l10-8 12 8h36l8-6 8 6h18l6 10 10-52 10 62 8-20h50" fill="none" stroke="#00e6a0" stroke-width="3" stroke-linejoin="round"/>
+    <!-- SpO2 -->
+    <text x="18" y="132" fill="#00e5ff" font-family="Arial, sans-serif" font-size="13" letter-spacing="2">SpO₂ PLETH</text>
+    <path transform="translate(18 0) scale(.62 1) translate(-18 0)" d="M18 170c20 0 24-30 40-30s18 30 34 30 24-30 40-30 18 30 34 30 24-30 40-30 18 30 34 30 24-30 40-30 18 30 34 30" fill="none" stroke="#00e5ff" stroke-width="3"/>
+    <!-- RESP -->
+    <text x="18" y="214" fill="#f5c451" font-family="Arial, sans-serif" font-size="13" letter-spacing="2">RESP</text>
+    <path transform="translate(18 0) scale(.9 1) translate(-18 0)" d="M18 250q30-26 60 0t60 0 60 0 60 0" fill="none" stroke="#f5c451" stroke-width="2.6"/>
+    <!-- numerics -->
+    <g font-family="Arial, sans-serif" font-weight="700">
+      <text x="300" y="80" fill="#00e6a0" font-size="44" text-anchor="middle">72</text>
+      <text x="300" y="170" fill="#00e5ff" font-size="40" text-anchor="middle">98</text>
+      <text x="300" y="262" fill="#f5c451" font-size="34" text-anchor="middle">16</text>
+    </g>
+    <path d="M250 105h100M250 195h100" stroke="#1e3a6b"/>
+    <rect x="0" y="0" width="380" height="300" rx="18" fill="#00e5ff" opacity=".04"/>
+  </g>
+  <ellipse cx="1300" cy="320" rx="260" ry="200" fill="url(#glowC)" filter="url(#blur60)" opacity=".5"/>
+
+  <!-- Infusion pump tower (far right) -->
+  <g transform="translate(1440 300)">
+    <path d="M60 -120v720" stroke="#7d90b4" stroke-width="8"/>
+    <path d="M20 600h80" stroke="#5d7299" stroke-width="12" stroke-linecap="round"/>
+    <!-- IV bag -->
+    <path d="M40 -110h40v8c0 40-4 70-20 80-16-10-20-40-20-80z" fill="#bfe9ff" fill-opacity=".35" stroke="#bfe9ff" stroke-opacity=".8"/>
+    <path d="M60 -22v120" stroke="#bfe9ff" stroke-opacity=".6" stroke-dasharray="3 4"/>
+    <g>
+      <rect x="0" y="100" width="120" height="110" rx="12" fill="#d7e2f4"/>
+      <rect x="12" y="112" width="96" height="48" rx="6" fill="#031527"/>
+      <text x="60" y="144" fill="#00e5ff" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">25.0</text>
+      <circle cx="30" cy="186" r="8" fill="#00e6a0"/><circle cx="60" cy="186" r="8" fill="#a855f7" opacity=".8"/><circle cx="90" cy="186" r="8" fill="#9fb3d6"/>
+    </g>
+    <g>
+      <rect x="0" y="226" width="120" height="110" rx="12" fill="#d7e2f4"/>
+      <rect x="12" y="238" width="96" height="48" rx="6" fill="#031527"/>
+      <text x="60" y="270" fill="#00e6a0" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="middle">8.5</text>
+      <circle cx="30" cy="312" r="8" fill="#00e6a0"/><circle cx="60" cy="312" r="8" fill="#9fb3d6"/><circle cx="90" cy="312" r="8" fill="#9fb3d6"/>
+    </g>
+  </g>
+
+  <!-- Holographic DNA floating above -->
+  <g transform="translate(560 140)" fill="none" opacity=".75">
+    <path d="M0 0c40 30 80 30 120 0s80-30 120 0 80 30 120 0 80-30 120 0" stroke="#00e5ff" stroke-width="2.4"/>
+    <path d="M0 0c40-30 80-30 120 0s80 30 120 0 80-30 120 0 80 30 120 0" stroke="#a855f7" stroke-width="2.4"/>
+    <g stroke="#7ff3ff" stroke-opacity=".5" stroke-width="1.4">
+      <path d="M20 -13v26M40 -20v40M60 -22v44M80 -20v40M100 -13v26M140 -13v26M160 -20v40M180 -22v44M200 -20v40M220 -13v26M260 -13v26M280 -20v40M300 -22v44M320 -20v40M340 -13v26M380 -13v26M400 -20v40M420 -22v44M440 -20v40M460 -13v26"/>
+    </g>
+  </g>
+
+  <!-- Light trails -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M-40 980C300 900 620 940 900 880s520-120 760-60" stroke="url(#trail)" stroke-width="3" opacity=".9"/>
+    <path d="M-40 980C300 900 620 940 900 880s520-120 760-60" stroke="url(#trail)" stroke-width="14" opacity=".35" filter="url(#blur8)"/>
+    <path d="M-40 1040C360 990 700 1020 1000 960s440-90 640-60" stroke="url(#trail)" stroke-width="2" opacity=".6"/>
+  </g>
+  <!-- particles -->
+  <g fill="#bff6ff">
+    <circle cx="420" cy="110" r="2"/><circle cx="980" cy="200" r="1.6"/><circle cx="1220" cy="120" r="2.2"/><circle cx="700" cy="300" r="1.4"/>
+    <circle cx="1040" cy="660" r="1.8"/><circle cx="260" cy="700" r="1.6"/><circle cx="1500" cy="220" r="1.4"/><circle cx="880" cy="110" r="1.2"/>
+  </g>
+  <!-- vignette -->
+  <rect width="1600" height="1100" fill="url(#glowB)" opacity="0"/>
+</svg>

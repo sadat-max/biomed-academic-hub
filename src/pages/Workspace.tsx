@@ -63,8 +63,8 @@ export function PlanList({ plans, onOpen }: { plans: TeachingPlan[]; onOpen?: (p
         {plans.map((p) => {
           const c = A.courses.find((x) => x.id === p.courseId);
           return (
-            <button key={p.id} type="button" onClick={() => click(p)} className="card-hover flex w-full flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-white p-3 text-left dark:border-night-700 dark:bg-night-850">
-              <div className="w-14 shrink-0 rounded-lg bg-slate-100 py-1 text-center text-xs dark:bg-night-800">{p.date ? <><div className="font-bold uppercase text-slate-500">{new Date(p.date + 'T00:00').toLocaleDateString(undefined, { month: 'short' })}</div><div className="text-lg font-bold leading-none">{p.date.slice(8)}</div></> : <span className="text-slate-400">No date</span>}</div>
+            <button key={p.id} type="button" onClick={() => click(p)} className="card-hover flex w-full flex-wrap items-center gap-3 glass rounded-[16px] p-3 text-left">
+              <div className="w-14 shrink-0 rounded-lg bg-slate-100 py-1 text-center text-xs dark:bg-white/[.04]">{p.date ? <><div className="font-bold uppercase text-slate-500">{new Date(p.date + 'T00:00').toLocaleDateString(undefined, { month: 'short' })}</div><div className="text-lg font-bold leading-none">{p.date.slice(8)}</div></> : <span className="text-slate-400">No date</span>}</div>
               <div className="min-w-0 flex-1">
                 <div className="font-semibold">{p.title}</div>
                 <div className="text-xs text-slate-500">{p.kind}{c ? ` · ${c.code ?? c.name}` : ''}{p.time ? ` · ${p.time}` : ''}{p.durationMin ? ` · ${p.durationMin} min` : ''}</div>
@@ -167,7 +167,7 @@ function Calendar({ plans, onOpen, onNew }: { plans: TeachingPlan[]; onOpen: (p:
   };
   return (
     <Card className="overflow-hidden">
-      <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3 dark:border-night-700">
+      <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3 dark:border-white/[.08]">
         <h2 className="text-lg font-bold">{cursor.toLocaleDateString(undefined, { month: 'long', year: 'numeric' })}</h2>
         <div className="flex gap-1">
           <Button size="icon" aria-label="Previous month" onClick={() => setCursor(new Date(cursor.getFullYear(), cursor.getMonth() - 1, 1))}><ChevronLeft size={16} /></Button>
@@ -175,7 +175,7 @@ function Calendar({ plans, onOpen, onNew }: { plans: TeachingPlan[]; onOpen: (p:
           <Button size="icon" aria-label="Next month" onClick={() => setCursor(new Date(cursor.getFullYear(), cursor.getMonth() + 1, 1))}><ChevronRight size={16} /></Button>
         </div>
       </div>
-      <div className="grid grid-cols-7 border-b border-slate-100 bg-slate-50 text-center text-[11px] font-bold uppercase text-slate-500 dark:border-night-700 dark:bg-night-800">
+      <div className="grid grid-cols-7 border-b border-slate-100 bg-slate-50 text-center text-[11px] font-bold uppercase text-slate-500 dark:border-white/[.08] dark:bg-white/[.04]">
         {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((d) => <div key={d} className="py-2">{d}</div>)}
       </div>
       <div className="grid grid-cols-7">
@@ -184,7 +184,7 @@ function Calendar({ plans, onOpen, onNew }: { plans: TeachingPlan[]; onOpen: (p:
           const ps = plans.filter((p) => p.date === k);
           const other = d.getMonth() !== cursor.getMonth();
           return (
-            <div key={k} className={cx('group min-h-[96px] border-b border-r border-slate-100 p-1.5 dark:border-night-700', other && 'bg-slate-50/60 dark:bg-night-900/60')}>
+            <div key={k} className={cx('group min-h-[96px] border-b border-r border-slate-100 p-1.5 dark:border-white/[.08]', other && 'bg-slate-50/60 dark:bg-night-900/60')}>
               <div className="flex items-center justify-between">
                 <span className={cx('flex h-6 w-6 items-center justify-center rounded-full text-xs font-semibold', k === today ? 'bg-blue-600 text-white' : other ? 'text-slate-300 dark:text-slate-600' : 'text-slate-600 dark:text-slate-300')}>{d.getDate()}</span>
                 <button type="button" aria-label={`Add plan on ${k}`} onClick={() => onNew(k)} className="rounded p-0.5 text-slate-400 opacity-0 hover:text-blue-600 group-hover:opacity-100 focus:opacity-100"><Plus size={14} /></button>
@@ -212,15 +212,15 @@ function Board({ plans, onOpen }: { plans: TeachingPlan[]; onOpen: (p: TeachingP
       {PLAN_STATUS.map((s) => {
         const ps = plans.filter((p) => p.status === s.value);
         return (
-          <div key={s.value} className={cx('rounded-2xl border border-t-4 border-slate-200 bg-slate-50/70 p-3 dark:border-night-700 dark:bg-night-850/60', colTone[s.value])}
+          <div key={s.value} className={cx('rounded-2xl border border-t-4 border-slate-200 bg-white/40 p-3 dark:border-white/[.08] dark:bg-white/[.03]', colTone[s.value])}
             onDragOver={(e) => e.preventDefault()} onDrop={async () => { if (drag) { await update('plans', drag, { status: s.value }); setDrag(null); } }}>
             <div className="mb-3 flex items-center justify-between"><PlanBadge s={s.value} /><span className="text-xs font-semibold text-slate-500">{ps.length}</span></div>
             <div className="min-h-[80px] space-y-2">
               {ps.map((p) => (
-                <div key={p.id} draggable onDragStart={() => setDrag(p.id)} className="cursor-grab rounded-xl border border-slate-200 bg-white p-3 shadow-sm active:cursor-grabbing dark:border-night-600 dark:bg-night-800">
+                <div key={p.id} draggable onDragStart={() => setDrag(p.id)} className="cursor-grab glass rounded-xl p-3 active:cursor-grabbing">
                   <button type="button" onClick={() => onOpen(p)} className="text-left text-sm font-semibold hover:text-blue-600">{p.title}</button>
                   <div className="mt-1 text-[11px] text-slate-500">{p.kind}{p.date ? ` · ${fmtDate(p.date)}` : ''}</div>
-                  <select aria-label="Move to status" value={p.status} onChange={(e) => update('plans', p.id, { status: e.target.value })} className="mt-2 w-full rounded-lg border border-slate-200 bg-transparent px-2 py-1 text-[11px] dark:border-night-600">
+                  <select aria-label="Move to status" value={p.status} onChange={(e) => update('plans', p.id, { status: e.target.value })} className="mt-2 w-full rounded-lg border border-slate-200 bg-transparent px-2 py-1 text-[11px] dark:border-white/[.12]">
                     {PLAN_STATUS.map((x) => <option key={x.value} value={x.value}>{x.label}</option>)}
                   </select>
                   {p.objectives && <div className="mt-2 line-clamp-3 text-[11px] text-slate-500"><MarkdownView content={p.objectives} compact /></div>}

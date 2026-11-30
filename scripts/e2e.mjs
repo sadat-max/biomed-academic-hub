@@ -11,7 +11,7 @@ mkdirSync(SHOTS, { recursive: true });
 
 const server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--port', String(PORT), '--strictPort'], { stdio: 'pipe' });
 await new Promise((r) => setTimeout(r, 4000));
-const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ['--no-sandbox', '--disable-gpu'] });
+const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ['--no-sandbox', '--disable-gpu', '--blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4'] });
 const page = await browser.newPage();
 await page.setViewport({ width: 1440, height: 900 });
 const errors = [];
@@ -33,7 +33,7 @@ const shot = (n) => page.screenshot({ path: `${SHOTS}/${n}.png`, fullPage: false
 try {
   await go('/');
   let t = await text();
-  ok('dashboard renders', t.includes('Welcome to BioMed Academic Hub'));
+  ok('dashboard renders', /Welcome to\s+BioMed Academic Hub/.test(t));
   ok('dashboard counts 42 courses', /42\s*Total Courses/.test(t));
   ok('dashboard 156 topics', /156\s*Total Topics/.test(t));
   ok('overall preparation 0%', /0%\s*Overall Preparation/.test(t));
@@ -164,6 +164,52 @@ try {
   await page.setViewport({ width: 1440, height: 900 });
   await go('/courses'); await shot('10-courses-light');
   await go('/labs/prac-sg-bet-06112-s1'); await shot('11-lab');
+  // ── Kinetic Glass redesign checks ──
+  await go('/');
+  ok('pill nav: Home active on dashboard', await page.evaluate(() => document.querySelector('nav[aria-label="Primary"] a[aria-current="page"]')?.textContent.trim() === 'Home'));
+  await page.click('nav[aria-label="Primary"] a[href="#/labs"]'); await sleep(700);
+  ok('pill nav: Practicals opens labs', page.url().endsWith('#/labs') && await page.evaluate(() => document.querySelector('nav[aria-label="Primary"] a[aria-current="page"]')?.textContent.trim() === 'Practicals'));
+  await page.click('nav[aria-label="Primary"] a[href="#/references"]'); await sleep(700);
+  ok('pill nav: Research opens references', page.url().endsWith('#/references'));
+  await go('/');
+  ok('hero image asset loads', await page.evaluate(() => { const i = document.querySelector('img[src*="hero-lab"]'); return !!i && i.complete && i.naturalWidth > 0; }));
+  ok('hero subtitle', (await text()).includes('Your personal workspace for Biomedical Engineering education, academic preparation, research and practical training.'));
+  ok('stat cards use tilt surfaces', await page.evaluate(() => document.querySelectorAll('section[aria-label="Statistics"] .tilt').length >= 8));
+  // Tilt reacts to the pointer (fresh tab: earlier viewport changes reset the emulated mouse hover)
+  {
+    const tp = await browser.newPage();
+    await tp.setViewport({ width: 1440, height: 900 });
+    await tp.goto(BASE + '#/', { waitUntil: 'networkidle0' }); await sleep(600);
+    const box = await tp.evaluate(() => { const r = document.querySelector('section[aria-label="Statistics"] .tilt').getBoundingClientRect(); return { x: r.x + r.width * 0.8, y: r.y + r.height * 0.3 }; });
+    await tp.mouse.move(box.x, box.y, { steps: 4 }); await sleep(250);
+    const st = await tp.evaluate(() => ({ active: !!document.querySelector('section[aria-label="Statistics"] .tilt.is-active'), hover: matchMedia('(hover: hover) and (pointer: fine)').matches }));
+    ok('tilt card becomes active under pointer', st.active, JSON.stringify(st));
+    await tp.close();
+  }
+  await page.mouse.move(5, 890); await sleep(200);
+  // Command palette: navigation pages + categorised results
+  await page.keyboard.down('Control'); await page.keyboard.press('k'); await page.keyboard.up('Control'); await sleep(400);
+  ok('palette shows navigation pages', (await text()).includes('NAVIGATE') || (await text()).toLowerCase().includes('navigate'));
+  await page.type('input[aria-label="Search"]', 'ventilator'); await sleep(400);
+  const pal = (await page.evaluate(() => document.querySelector('[aria-label="Global search"]').innerText)).toLowerCase();
+  ok('palette groups results by category', pal.includes('equipment') && /\d/.test(pal));
+  await page.keyboard.press('Escape'); await sleep(200);
+  // Theme persists across reload
+  await page.click('button[aria-label="Switch to dark mode"]'); await sleep(300);
+  await page.reload({ waitUntil: 'networkidle0' }); await sleep(400);
+  ok('dark theme persists after reload', await page.evaluate(() => document.documentElement.classList.contains('dark')));
+  await shot('12-dashboard-dark');
+  await page.click('button[aria-label="Switch to light mode"]'); await sleep(300);
+  // Reduced motion: page still renders, no tilt
+  await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+  await go('/');
+  ok('reduced motion renders dashboard', /\d+\s*Total Courses/.test(await text()));
+  await page.emulateMediaFeatures([]);
+  // Tablet width: no overflow
+  await page.setViewport({ width: 820, height: 1180 });
+  await go('/');
+  ok('no horizontal overflow on tablet dashboard', !(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth + 1)));
+  await page.setViewport({ width: 1440, height: 900 });
 } catch (e) {
   ok('unexpected exception', false, e.stack);
 }

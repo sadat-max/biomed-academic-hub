@@ -31,7 +31,7 @@ export function NotesPage() {
             <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search notes…" className="mb-2 !py-1.5" aria-label="Search notes" />
             <div className="max-h-[70vh] space-y-1 overflow-y-auto">
               {shown.map((n) => (
-                <button key={n.id} type="button" onClick={() => setSel(n.id)} className={cx('w-full rounded-xl px-3 py-2 text-left', cur?.id === n.id ? 'bg-blue-50 dark:bg-blue-500/15' : 'hover:bg-slate-50 dark:hover:bg-night-800')}>
+                <button key={n.id} type="button" onClick={() => setSel(n.id)} className={cx('w-full rounded-xl px-3 py-2 text-left', cur?.id === n.id ? 'bg-blue-50 dark:bg-blue-500/15' : 'hover:bg-slate-50 dark:hover:bg-white/[.05]')}>
                   <div className="flex items-center gap-1 truncate text-sm font-semibold">{n.pinned && <Pin size={12} className="text-amber-500" />}{n.title || 'Untitled'}</div>
                   <div className="truncate text-xs text-slate-500">{timeAgo(n.updatedAt)} · {n.content.slice(0, 60) || 'Empty'}</div>
                 </button>

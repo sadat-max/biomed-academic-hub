@@ -50,10 +50,10 @@ function Builder({ open, onClose, a, defaults }: { open: boolean; onClose: () =>
             <Input value={filter.q} onChange={(e) => setFilter((x) => ({ ...x, q: e.target.value }))} placeholder="Search…" className="!py-1.5" aria-label="Search bank" />
             <Select aria-label="Course filter" value={filter.course} onChange={(e) => setFilter((x) => ({ ...x, course: e.target.value }))} className="!py-1.5 !text-xs" options={[{ value: '', label: 'All courses' }, ...A.courses.map((c) => ({ value: c.id, label: c.code ?? c.name }))]} />
           </div>
-          <div className="max-h-80 space-y-1.5 overflow-y-auto rounded-xl border border-slate-200 p-2 dark:border-night-700">
+          <div className="max-h-80 space-y-1.5 overflow-y-auto rounded-xl border border-slate-200 p-2 dark:border-white/[.08]">
             {!pool.length && <p className="p-3 text-sm text-slate-500">No more questions. <Link to="/questions?new=1" className="text-blue-600">Add questions to the bank</Link>.</p>}
             {pool.map((q) => (
-              <button key={q.id} type="button" onClick={() => s('questionIds', [...ids, q.id])} className="flex w-full items-start gap-2 rounded-lg p-2 text-left text-sm hover:bg-blue-50 dark:hover:bg-night-800">
+              <button key={q.id} type="button" onClick={() => s('questionIds', [...ids, q.id])} className="flex w-full items-start gap-2 rounded-lg p-2 text-left text-sm hover:bg-blue-50 dark:hover:bg-white/[.05]">
                 <Plus size={15} className="mt-0.5 shrink-0 text-blue-600" /><span className="line-clamp-2 flex-1">{q.text}</span><Badge>{q.marks}m</Badge>
               </button>
             ))}
@@ -61,10 +61,10 @@ function Builder({ open, onClose, a, defaults }: { open: boolean; onClose: () =>
         </div>
         <div>
           <h3 className="mb-2 text-sm font-bold">Selected questions (in paper order)</h3>
-          <div className="max-h-[22rem] space-y-1.5 overflow-y-auto rounded-xl border border-slate-200 p-2 dark:border-night-700">
+          <div className="max-h-[22rem] space-y-1.5 overflow-y-auto rounded-xl border border-slate-200 p-2 dark:border-white/[.08]">
             {!selected.length && <p className="p-3 text-sm text-slate-500">Click questions on the left to add them.</p>}
             {selected.map((q, i) => (
-              <div key={q.id} className="flex items-start gap-2 rounded-lg bg-slate-50 p-2 text-sm dark:bg-night-800">
+              <div key={q.id} className="flex items-start gap-2 rounded-lg bg-slate-50 p-2 text-sm dark:bg-white/[.04]">
                 <b className="w-6 shrink-0">{i + 1}.</b><span className="line-clamp-2 flex-1">{q.text}</span><Badge>{q.marks}m</Badge>
                 <IconButton label="Move up" className="!h-7 !w-7" onClick={() => move(i, -1)}><ArrowUp size={14} /></IconButton>
                 <IconButton label="Move down" className="!h-7 !w-7" onClick={() => move(i, 1)}><ArrowDown size={14} /></IconButton>
@@ -161,7 +161,7 @@ export function AssessmentPrint() {
               <div className="flex gap-3"><b>{i + 1}.</b><div className="flex-1"><MarkdownView content={q.text} compact />
                 {q.options.length > 0 && <ol className="mt-1 list-none space-y-0.5 text-sm">{q.options.map((o, k) => <li key={k}>({String.fromCharCode(97 + k)}) {o}</li>)}</ol>}
                 {scheme && (
-                  <div className="mt-2 rounded-lg border border-slate-300 p-3 text-sm dark:border-night-600">
+                  <div className="mt-2 rounded-lg border border-slate-300 p-3 text-sm dark:border-white/[.12]">
                     <div><b>Answer:</b> <MarkdownView content={q.answer || '—'} compact /></div>
                     {q.markingScheme && <div className="mt-1"><b>Marking:</b> <MarkdownView content={q.markingScheme} compact /></div>}
                   </div>

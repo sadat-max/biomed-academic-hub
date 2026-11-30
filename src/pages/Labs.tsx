@@ -24,7 +24,7 @@ export function PracticalCard({ p }: { p: Practical }) {
   const c = A.courses.find((x) => x.id === p.courseId);
   const filled = PRACTICAL_FIELDS.filter((f) => p[f.key]?.trim()).length;
   return (
-    <Link to={`/labs/${p.id}`} className="card-hover block rounded-2xl border border-slate-200 bg-white p-4 dark:border-night-700 dark:bg-night-850">
+    <Link to={`/labs/${p.id}`} className="card-hover block glass spot rounded-[20px] p-4">
       <div className="flex items-start gap-3">
         <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-600 dark:bg-amber-500/10 dark:text-amber-300"><FlaskConical size={18} /></span>
         <div className="min-w-0 flex-1">
@@ -34,7 +34,7 @@ export function PracticalCard({ p }: { p: Practical }) {
       </div>
       <div className="mt-3 flex flex-wrap gap-1.5"><Badge tone={ORIGIN[p.origin].tone}>{ORIGIN[p.origin].label}</Badge><Badge tone={p.status === 'ready' ? 'emerald' : 'slate'}>{STATUS.find((s) => s.value === p.status)?.label}</Badge></div>
       <div className="mt-3 text-[11px] text-slate-500">{filled} of {PRACTICAL_FIELDS.length} template sections written</div>
-      <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-slate-100 dark:bg-night-700"><div className="h-full rounded-full bg-amber-500" style={{ width: `${(filled / PRACTICAL_FIELDS.length) * 100}%` }} /></div>
+      <div className="mt-1 h-1.5 overflow-hidden rounded-full bg-slate-100 dark:bg-white/[.07]"><div className="h-full rounded-full bg-amber-500" style={{ width: `${(filled / PRACTICAL_FIELDS.length) * 100}%` }} /></div>
     </Link>
   );
 }
@@ -151,9 +151,9 @@ export function LabDetail() {
       {editing && <div className="mb-3 flex items-center gap-3"><Field label="Title" className="flex-1"><Input defaultValue={p.title} onBlur={(e) => e.target.value.trim() && update('practicals', p.id, { title: e.target.value.trim() })} /></Field><Field label="Number" className="w-32"><Input defaultValue={p.number} onBlur={(e) => update('practicals', p.id, { number: e.target.value })} /></Field></div>}
       <div className="space-y-4">
         {PRACTICAL_FIELDS.map((f, i) => (
-          <Card key={f.key} className={cx('print-avoid p-5', f.key === 'safety' && 'border-rose-200 dark:border-rose-500/30')}>
+          <Card solid key={f.key} className={cx('print-avoid p-5', f.key === 'safety' && 'border-rose-200 dark:border-rose-500/30')}>
             <h2 className={cx('mb-2 flex items-center gap-2 font-semibold', f.key === 'safety' && 'text-rose-700 dark:text-rose-300')}>
-              <span className="flex h-6 w-6 items-center justify-center rounded-md bg-slate-100 text-[11px] font-bold text-slate-500 dark:bg-night-700">{i + 1}</span>{f.label}
+              <span className="flex h-6 w-6 items-center justify-center rounded-md bg-slate-100 text-[11px] font-bold text-slate-500 dark:bg-white/[.07]">{i + 1}</span>{f.label}
             </h2>
             {editing ? <MarkdownEditor value={p[f.key]} onSave={(v) => update('practicals', p.id, { [f.key]: v })} minHeight={120} defaultMode="write" />
               : p[f.key]?.trim() ? <MarkdownView content={p[f.key]} compact /> : <p className="text-sm italic text-slate-400">To be completed.</p>}

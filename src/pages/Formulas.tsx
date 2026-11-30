@@ -23,7 +23,7 @@ function FormulaForm({ open, onClose, f0 }: { open: boolean; onClose: () => void
         <Field label="Name"><Input value={f.title ?? ''} onChange={(e) => setF({ ...f, title: e.target.value })} /></Field>
         <Field label="Course"><Select value={f.courseIds?.[0] ?? ''} onChange={(e) => setF({ ...f, courseIds: e.target.value ? [e.target.value] : [] })} options={[{ value: '', label: '— General —' }, ...A.courses.map((c) => ({ value: c.id, label: courseLabel(c) }))]} /></Field>
         <Field label="Formula (LaTeX)" className="sm:col-span-2" hint="e.g. X_C = \dfrac{1}{2\pi f C}"><Textarea className="font-mono" value={f.latex ?? ''} onChange={(e) => setF({ ...f, latex: e.target.value })} /></Field>
-        <div className="rounded-xl bg-slate-50 p-4 text-center sm:col-span-2 dark:bg-night-800">{f.latex ? <Tex latex={f.latex} block /> : <span className="text-sm text-slate-400">Live preview</span>}</div>
+        <div className="rounded-xl bg-slate-50 p-4 text-center sm:col-span-2 dark:bg-white/[.04]">{f.latex ? <Tex latex={f.latex} block /> : <span className="text-sm text-slate-400">Live preview</span>}</div>
         <Field label="Description"><Textarea value={f.description ?? ''} onChange={(e) => setF({ ...f, description: e.target.value })} /></Field>
         <Field label="Variables and units"><Textarea value={f.variables ?? ''} onChange={(e) => setF({ ...f, variables: e.target.value })} /></Field>
       </div>

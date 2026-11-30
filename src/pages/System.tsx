@@ -67,7 +67,7 @@ export function ImportPage() {
           <CardHeader title="Curriculum sources" icon={<FileJson size={16} />} subtitle="Track where curriculum information came from." />
           <div className="mt-4 space-y-2 px-5">
             {sources.map((s) => (
-              <div key={s.id} className="rounded-xl border border-slate-200 p-3 dark:border-night-700">
+              <div key={s.id} className="rounded-xl border border-slate-200 p-3 dark:border-white/[.08]">
                 <div className="flex items-start justify-between gap-2"><div className="font-semibold">{s.title}</div><Badge tone={s.kind === 'official' ? 'emerald' : 'amber'}>{s.kind}</Badge></div>
                 <p className="mt-1 text-xs text-slate-500">{s.description}</p>
                 <div className="mt-1 flex items-center justify-between text-[11px] text-slate-400">{s.date && fmtDate(s.date)}
@@ -78,7 +78,7 @@ export function ImportPage() {
                 </div>
               </div>
             ))}
-            <div className="grid gap-2 rounded-xl bg-slate-50 p-3 dark:bg-night-800">
+            <div className="grid gap-2 rounded-xl bg-slate-50 p-3 dark:bg-white/[.04]">
               <Input value={src.title} onChange={(e) => setSrc({ ...src, title: e.target.value })} placeholder="e.g. DIT Curriculum — Ordinary Diploma in Biomedical Equipment Engineering (2024)" aria-label="Source title" />
               <Textarea rows={2} value={src.description} onChange={(e) => setSrc({ ...src, description: e.target.value })} placeholder="Where you obtained it, which modules it covers" aria-label="Source description" />
               <div className="flex gap-2"><Input type="date" value={src.date} onChange={(e) => setSrc({ ...src, date: e.target.value })} aria-label="Source date" />
@@ -188,7 +188,7 @@ export function BackupPage() {
         <Card className="pb-5 lg:col-span-2">
           <CardHeader title="What is stored" icon={<HardDrive size={16} />} action={<Button size="sm" variant="ghost" onClick={refresh}><RefreshCcw size={13} />Refresh</Button>} />
           <div className="mt-4 grid grid-cols-2 gap-2 px-5 sm:grid-cols-4 lg:grid-cols-7">
-            {Object.entries(counts).map(([k, v]) => <div key={k} className="rounded-xl bg-slate-50 px-3 py-2 dark:bg-night-800"><div className="text-lg font-bold">{v}</div><div className="text-[11px] capitalize text-slate-500">{k}</div></div>)}
+            {Object.entries(counts).map(([k, v]) => <div key={k} className="rounded-xl bg-slate-50 px-3 py-2 dark:bg-white/[.04]"><div className="text-lg font-bold">{v}</div><div className="text-[11px] capitalize text-slate-500">{k}</div></div>)}
           </div>
         </Card>
       </div>

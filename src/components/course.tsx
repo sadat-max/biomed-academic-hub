@@ -58,7 +58,7 @@ export function CourseCover({ course, level, className, small }: { course: Cours
 export function CourseCard({ course, level, semester, p }: { course: Course; level?: Level; semester?: Semester; p?: CourseProgress }) {
   const acc = levelAccent(level);
   return (
-    <Card className="card-hover group flex h-full flex-col p-3">
+    <Card tilt className="group flex h-full flex-col p-3">
       <Link to={`/courses/${course.id}`} className="block rounded-xl focus-ring" aria-label={`Open ${course.name}`}>
         <CourseCover course={course} level={level} className="h-32" />
       </Link>
@@ -76,9 +76,9 @@ export function CourseCard({ course, level, semester, p }: { course: Course; lev
           {course.topicsPending && <Badge tone="rose">Topics Pending</Badge>}
         </div>
         <div className="mt-3 grid grid-cols-3 gap-2 text-center text-[11px] text-slate-500 dark:text-slate-400">
-          <div className="rounded-lg bg-slate-50 py-1.5 dark:bg-night-800"><div className="text-sm font-bold text-ink dark:text-white">{p?.topics ?? 0}</div>Topics</div>
-          <div className="rounded-lg bg-slate-50 py-1.5 dark:bg-night-800"><div className="text-sm font-bold text-ink dark:text-white">{p?.practicals ?? 0}</div>Practicals</div>
-          <div className="rounded-lg bg-slate-50 py-1.5 dark:bg-night-800"><div className="text-sm font-bold text-ink dark:text-white">{course.credits ?? '—'}</div>Credits</div>
+          <div className="rounded-lg bg-slate-50 py-1.5 dark:bg-white/[.04]"><div className="text-sm font-bold text-ink dark:text-white">{p?.topics ?? 0}</div>Topics</div>
+          <div className="rounded-lg bg-slate-50 py-1.5 dark:bg-white/[.04]"><div className="text-sm font-bold text-ink dark:text-white">{p?.practicals ?? 0}</div>Practicals</div>
+          <div className="rounded-lg bg-slate-50 py-1.5 dark:bg-white/[.04]"><div className="text-sm font-bold text-ink dark:text-white">{course.credits ?? '—'}</div>Credits</div>
         </div>
         <div className="mt-2 text-[11px] text-slate-500 dark:text-slate-400">
           {level?.name}{semester ? ` · ${semester.name}` : ' · Semester not specified'}
@@ -89,7 +89,7 @@ export function CourseCard({ course, level, semester, p }: { course: Course; lev
             <span className="font-semibold text-slate-600 dark:text-slate-300">{p?.percent ?? 0}% prepared</span>
           </div>
           <Progress value={p?.percent ?? 0} color={acc.bg} label={`${course.name} preparation`} />
-          <Link to={`/courses/${course.id}`} className="mt-3 flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 py-2 text-xs font-semibold text-slate-700 transition group-hover:border-blue-500 group-hover:bg-blue-600 group-hover:text-white focus-ring dark:border-night-600 dark:text-slate-200">
+          <Link to={`/courses/${course.id}`} className="mt-3 flex items-center justify-center gap-1.5 rounded-xl border border-slate-200 py-2 text-xs font-semibold text-slate-700 transition group-hover:border-blue-500 group-hover:bg-blue-600 group-hover:text-white focus-ring dark:border-white/[.12] dark:text-slate-200">
             Open Course <ArrowRight size={14} />
           </Link>
         </div>

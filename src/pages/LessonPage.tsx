@@ -85,7 +85,7 @@ export function LessonPage() {
         {/* Center */}
         <article className="min-w-0">
           {editing ? <LessonEditor lesson={lesson} /> : (
-            <Card className="px-6 py-6 sm:px-10 sm:py-8">
+            <Card solid className="px-6 py-6 sm:px-10 sm:py-8">
               {lesson.objectives && (
                 <div className="mb-6 rounded-2xl border border-blue-200 bg-blue-50/70 p-4 dark:border-blue-500/30 dark:bg-blue-500/10">
                   <div className="mb-1 text-xs font-bold uppercase tracking-wide text-blue-700 dark:text-blue-300">Learning objectives</div>
@@ -119,7 +119,7 @@ export function LessonPage() {
                   {headings.map((h, i) => (
                     <li key={h.id + i} style={{ paddingLeft: (h.level - 2) * 12 }}>
                       <a href={`#/courses/${course.id}/lessons/${lesson.id}`} onClick={(e) => { e.preventDefault(); document.getElementById(h.id)?.scrollIntoView({ behavior: 'smooth' }); }}
-                        className="block truncate rounded px-1 py-0.5 text-slate-600 hover:bg-slate-50 hover:text-blue-600 dark:text-slate-300 dark:hover:bg-night-800">{h.text}</a>
+                        className="block truncate rounded px-1 py-0.5 text-slate-600 hover:bg-slate-50 hover:text-blue-600 dark:text-slate-300 dark:hover:bg-white/[.05]">{h.text}</a>
                     </li>
                   ))}
                 </ul>
@@ -155,15 +155,15 @@ function Outline({ topics, lessons, current, courseId }: { topics: import('../da
       const isOpen = open[t.id] ?? (t.id === curTopic || ls.some((l) => l.id === current));
       return (
         <div key={t.id}>
-          <button type="button" onClick={() => setOpen((s) => ({ ...s, [t.id]: !isOpen }))} className="flex w-full items-center gap-1.5 rounded-lg px-1 py-1 text-left text-[13px] hover:bg-slate-50 dark:hover:bg-night-800" style={{ paddingLeft: depth * 12 + 4 }}>
+          <button type="button" onClick={() => setOpen((s) => ({ ...s, [t.id]: !isOpen }))} className="flex w-full items-center gap-1.5 rounded-lg px-1 py-1 text-left text-[13px] hover:bg-slate-50 dark:hover:bg-white/[.05]" style={{ paddingLeft: depth * 12 + 4 }}>
             <ChevronRight size={13} className={cx('shrink-0 text-slate-400 transition', isOpen && 'rotate-90', !(ls.length || subs) && 'invisible')} />
-            <span className={cx('h-2 w-2 shrink-0 rounded-full', t.prepared ? 'bg-emerald-500' : 'bg-slate-300 dark:bg-night-600')} title={t.prepared ? 'Prepared' : 'Not prepared'} />
+            <span className={cx('h-2 w-2 shrink-0 rounded-full', t.prepared ? 'bg-emerald-500' : 'bg-slate-300 dark:bg-white/[.15]')} title={t.prepared ? 'Prepared' : 'Not prepared'} />
             <span className="truncate font-medium">{t.title}</span>
           </button>
           {isOpen && (
             <div>
               {ls.map((l) => (
-                <Link key={l.id} to={`/courses/${courseId}/lessons/${l.id}`} className={cx('flex items-center gap-1.5 rounded-lg py-1 pr-1 text-[12.5px]', l.id === current ? 'bg-blue-50 font-semibold text-blue-700 dark:bg-blue-500/15 dark:text-blue-200' : 'text-slate-600 hover:bg-slate-50 dark:text-slate-400 dark:hover:bg-night-800')} style={{ paddingLeft: depth * 12 + 26 }}>
+                <Link key={l.id} to={`/courses/${courseId}/lessons/${l.id}`} className={cx('flex items-center gap-1.5 rounded-lg py-1 pr-1 text-[12.5px]', l.id === current ? 'bg-blue-50 font-semibold text-blue-700 dark:bg-blue-500/15 dark:text-blue-200' : 'text-slate-600 hover:bg-slate-50 dark:text-slate-400 dark:hover:bg-white/[.05]')} style={{ paddingLeft: depth * 12 + 26 }}>
                   {l.completed ? <CheckCircle2 size={13} className="shrink-0 text-emerald-500" /> : <BookOpen size={13} className="shrink-0" />}<span className="truncate">{l.title}</span>
                 </Link>
               ))}
@@ -181,7 +181,7 @@ function SideNote({ title, value, onSave, placeholder }: { title: string; value:
   const [v, setV] = useState(value);
   useEffect(() => setV(value), [value]);
   return (
-    <Card className="p-4">
+    <Card solid className="p-4">
       <div className="mb-2 flex items-center justify-between">
         <span className="text-xs font-bold uppercase tracking-wide text-slate-500">{title}</span>
         <button type="button" className="text-xs font-semibold text-blue-600 dark:text-blue-400" onClick={() => { if (edit) onSave(v); setEdit(!edit); }}>{edit ? 'Save' : 'Edit'}</button>
@@ -200,7 +200,7 @@ function LessonEditor({ lesson }: { lesson: Lesson }) {
       <Card className="grid gap-4 p-4 sm:grid-cols-[1fr_200px]">
         <Field label="Lesson title"><Input value={title} onChange={(e) => setTitle(e.target.value)} onBlur={() => title.trim() && title !== lesson.title && update('lessons', lesson.id, { title: title.trim() })} /></Field>
         <Field label="Draft status">
-          <select className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm dark:border-night-600 dark:bg-night-900" value={lesson.status}
+          <select className="w-full rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm dark:border-white/[.12] dark:bg-night-900" value={lesson.status}
             onChange={(e) => update('lessons', lesson.id, { status: e.target.value as LessonStatus })}>
             <option value="draft">Draft</option><option value="review">Under review</option><option value="published">Ready to teach</option>
           </select>

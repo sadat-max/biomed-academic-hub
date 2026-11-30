@@ -104,7 +104,7 @@ export function LevelPage() {
       {section === 'labs' && (
         <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
           {A.practicals.filter((p) => ids.has(p.courseId) && !p.archived).map((p) => <PracticalCard key={p.id} p={p} />)}
-          <Link to="/labs?new=1" className="flex items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 p-6 text-sm font-semibold text-slate-500 hover:border-blue-400 hover:text-blue-600 dark:border-night-600"><Plus size={16} className="mr-1" />New practical</Link>
+          <Link to="/labs?new=1" className="flex items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 p-6 text-sm font-semibold text-slate-500 hover:border-blue-400 hover:text-blue-600 dark:border-white/[.12]"><Plus size={16} className="mr-1" />New practical</Link>
         </div>
       )}
 
@@ -112,12 +112,12 @@ export function LevelPage() {
         <div className="grid gap-4 lg:grid-cols-2">
           <Card className="p-5">
             <div className="mb-3 flex justify-between"><h2 className="font-semibold">Assessment papers</h2><Link to="/assessments?new=1"><Button size="sm" variant="primary"><Plus size={14} />Build</Button></Link></div>
-            {assessments.filter((a) => a.courseId && ids.has(a.courseId)).map((a) => <Link key={a.id} to={`/assessments?open=${a.id}`} className="flex justify-between rounded-lg px-2 py-1.5 text-sm hover:bg-slate-50 dark:hover:bg-night-800"><span>{a.title}</span><Badge>{a.kind}</Badge></Link>)}
+            {assessments.filter((a) => a.courseId && ids.has(a.courseId)).map((a) => <Link key={a.id} to={`/assessments?open=${a.id}`} className="flex justify-between rounded-lg px-2 py-1.5 text-sm hover:bg-slate-50 dark:hover:bg-white/[.05]"><span>{a.title}</span><Badge>{a.kind}</Badge></Link>)}
             {!assessments.some((a) => a.courseId && ids.has(a.courseId)) && <p className="text-sm text-slate-500">None yet.</p>}
           </Card>
           <Card className="p-5">
             <div className="mb-3 flex justify-between"><h2 className="font-semibold">Question bank by course</h2><Link to="/questions?new=1"><Button size="sm"><Plus size={14} />Question</Button></Link></div>
-            {all.map((c) => { const n = questions.filter((q) => q.courseId === c.id).length; return <Link key={c.id} to={`/courses/${c.id}?tab=exams`} className="flex justify-between rounded-lg px-2 py-1 text-sm hover:bg-slate-50 dark:hover:bg-night-800"><span className="truncate">{courseLabel(c)}</span><Badge tone={n ? 'purple' : 'slate'}>{n}</Badge></Link>; })}
+            {all.map((c) => { const n = questions.filter((q) => q.courseId === c.id).length; return <Link key={c.id} to={`/courses/${c.id}?tab=exams`} className="flex justify-between rounded-lg px-2 py-1 text-sm hover:bg-slate-50 dark:hover:bg-white/[.05]"><span className="truncate">{courseLabel(c)}</span><Badge tone={n ? 'purple' : 'slate'}>{n}</Badge></Link>; })}
           </Card>
         </div>
       )}
