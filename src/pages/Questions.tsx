@@ -77,7 +77,7 @@ export function QuestionCard({ q, n, mode, onEdit, selectable }: { q: Question; 
             {t && <Badge tone="cyan">{t.title}</Badge>}
           </div>
           <MarkdownView content={q.text} compact />
-          {q.options.length > 0 && <ol className="mt-2 grid gap-1 text-sm sm:grid-cols-2">{q.options.map((o, i) => <li key={i} className="rounded-lg bg-slate-50 px-2 py-1 dark:bg-night-800"><b>{String.fromCharCode(65 + i)}.</b> {o}</li>)}</ol>}
+          {q.options.length > 0 && <ol className="mt-2 grid gap-1 text-sm sm:grid-cols-2">{q.options.map((o, i) => <li key={i} className="rounded-lg bg-slate-50 px-2 py-1 dark:bg-white/[.04]"><b>{String.fromCharCode(65 + i)}.</b> {o}</li>)}</ol>}
           {show ? (
             <div className="mt-3 space-y-2 rounded-xl border border-emerald-200 bg-emerald-50/60 p-3 text-sm dark:border-emerald-500/30 dark:bg-emerald-500/10">
               <div><b className="text-emerald-700 dark:text-emerald-300">Answer:</b> {q.answer ? <MarkdownView content={q.answer} compact /> : <i className="text-slate-400">Not provided</i>}</div>

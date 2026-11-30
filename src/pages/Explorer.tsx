@@ -48,14 +48,14 @@ export function Explorer() {
       {view === 'table' && list.length > 0 && (
         <Card className="overflow-x-auto">
           <table className="w-full min-w-[1000px] text-sm">
-            <thead className="border-b border-slate-200 bg-slate-50 text-left text-[11px] uppercase tracking-wide text-slate-500 dark:border-night-700 dark:bg-night-800">
+            <thead className="border-b border-slate-200 bg-slate-50 text-left text-[11px] uppercase tracking-wide text-slate-500 dark:border-white/[.08] dark:bg-white/[.04]">
               <tr>{['Code', 'Course', 'Level', 'Semester', 'Credits', 'Category', 'Topics', 'Practicals', 'Preparation', 'Verification', 'Progress'].map((h) => <th key={h} className="px-3 py-2.5 font-semibold">{h}</th>)}</tr>
             </thead>
             <tbody>
               {byLevel.flatMap(({ courses }) => courses).map((c) => {
                 const p = A.progress.get(c.id);
                 return (
-                  <tr key={c.id} className="border-b border-slate-100 hover:bg-blue-50/40 dark:border-night-700 dark:hover:bg-night-800">
+                  <tr key={c.id} className="border-b border-slate-100 hover:bg-blue-50/40 dark:border-white/[.08] dark:hover:bg-white/[.05]">
                     <td className="px-3 py-2 font-mono text-xs">{c.code ?? '—'}</td>
                     <td className="px-3 py-2"><Link to={`/courses/${c.id}`} className="font-semibold hover:text-blue-600">{c.name}</Link>{c.topicsPending && <Badge tone="rose" className="ml-2">Topics Pending</Badge>}</td>
                     <td className="px-3 py-2 text-xs">{A.levelOf(c.levelId)?.name}</td>
@@ -105,7 +105,7 @@ function TreeView({ A, byLevel }: { A: AcademicT; byLevel: { level: import('../d
   const t = (id: string) => setOpen((s) => ({ ...s, [id]: !s[id] }));
   const Row = ({ id, depth, label, children, extra, href }: { id: string; depth: number; label: React.ReactNode; children?: React.ReactNode; extra?: React.ReactNode; href?: string }) => (
     <div>
-      <div className="flex items-center gap-1.5 rounded-lg py-1 pr-2 hover:bg-slate-50 dark:hover:bg-night-800" style={{ paddingLeft: depth * 20 + 6 }}>
+      <div className="flex items-center gap-1.5 rounded-lg py-1 pr-2 hover:bg-slate-50 dark:hover:bg-white/[.05]" style={{ paddingLeft: depth * 20 + 6 }}>
         {children ? (
           <button type="button" onClick={() => t(id)} aria-expanded={!!open[id]} className="rounded p-0.5 text-slate-400 focus-ring"><ChevronRight size={15} className={cx('transition', open[id] && 'rotate-90')} /></button>
         ) : <span className="w-5" />}
@@ -175,7 +175,7 @@ function Roadmap({ A, byLevel }: { A: AcademicT; byLevel: { level: import('../da
             <div key={level.id} className="relative">
               <div className="relative z-10 mb-4 flex items-center gap-3">
                 <span className={cx('flex h-12 w-12 items-center justify-center rounded-2xl text-base font-extrabold text-white shadow-lg ring-4 ring-[#eef3fa] dark:ring-night-900', acc.bg)}>L{level.code}</span>
-                <div className="rounded-lg bg-[#eef3fa] pr-3 dark:bg-night-900"><div className="font-bold">{level.name}</div><div className="text-xs text-slate-500">Stage {i + 1} · {level.tagline}</div></div>
+                <div className="rounded-lg bg-[var(--bg)] pr-3"><div className="font-bold">{level.name}</div><div className="text-xs text-slate-500">Stage {i + 1} · {level.tagline}</div></div>
               </div>
               <div className="space-y-3">
                 {cats.map((cat) => {
@@ -186,7 +186,7 @@ function Roadmap({ A, byLevel }: { A: AcademicT; byLevel: { level: import('../da
                       <div className="space-y-1">
                         {courses.filter((c) => c.category === cat).map((c) => (
                           <Link key={c.id} to={`/courses/${c.id}`} onMouseEnter={() => setHover(cat)} onMouseLeave={() => setHover(null)} onFocus={() => setHover(cat)} onBlur={() => setHover(null)}
-                            className="flex items-center gap-2 rounded-lg border border-transparent px-2 py-1.5 text-sm hover:border-slate-200 hover:bg-slate-50 focus-ring dark:hover:border-night-600 dark:hover:bg-night-800">
+                            className="flex items-center gap-2 rounded-lg border border-transparent px-2 py-1.5 text-sm hover:border-slate-200 hover:bg-slate-50 focus-ring dark:hover:border-night-600 dark:hover:bg-white/[.05]">
                             <span className={cx('h-2 w-2 shrink-0 rounded-full', c.collection === 'supplementary' ? 'bg-purple-400' : acc.dot)} />
                             <span className="min-w-0 flex-1 truncate">{c.name}</span>
                             <span className="font-mono text-[10px] text-slate-400">{c.code ?? 'supp.'}</span>

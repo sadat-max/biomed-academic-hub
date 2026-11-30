@@ -10,8 +10,10 @@ export default {
         mono: ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
       },
       colors: {
-        ink: { DEFAULT: '#0f1d3a', soft: '#475569' },
-        night: { 950: '#060b18', 900: '#0a1224', 850: '#0e1830', 800: '#131f3b', 700: '#1c2a4a', 600: '#2a3a5f' },
+        ink: { DEFAULT: '#08152D', soft: '#475569' },
+        frost: { DEFAULT: '#EEF4FC', 2: '#E3EDFA' },
+        night: { 950: '#030711', 900: '#060D1F', 850: '#0A1428', 800: '#0F1E37', 700: '#172A4A', 600: '#24406A' },
+        neon: { blue: '#007BFF', cyan: '#00E5FF', violet: '#A855F7', magenta: '#D946EF', emerald: '#00E6A0' },
       },
       boxShadow: {
         card: '0 1px 2px rgba(15,29,58,.05), 0 4px 16px -4px rgba(15,29,58,.08)',

@@ -63,13 +63,13 @@ export function EquipmentPage() {
           {shown.map((e) => {
             const filled = EQUIPMENT_SECTIONS.filter((s) => e.sections[s.key]?.trim()).length;
             return (
-              <Link key={e.id} to={`/equipment/${e.id}`} className="card-hover group rounded-2xl border border-slate-200 bg-white p-4 dark:border-night-700 dark:bg-night-850">
+              <Link key={e.id} to={`/equipment/${e.id}`} className="card-hover group glass spot rounded-[20px] p-4">
                 <div className="flex items-center gap-3">
                   <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-gradient-to-br from-rose-500 to-pink-600 text-white shadow">{CAT_ICON[e.category] ?? <Stethoscope size={18} />}</span>
                   <div className="min-w-0"><div className="truncate font-semibold group-hover:text-blue-600">{e.name}</div><div className="text-[11px] text-slate-500">{e.category}</div></div>
                 </div>
                 <div className="mt-3 flex items-center justify-between text-[11px] text-slate-500"><span>{filled}/{EQUIPMENT_SECTIONS.length} sections</span><Badge tone={e.status === 'ready' ? 'emerald' : e.status === 'developing' ? 'blue' : 'slate'}>{STATUS.find((s) => s.value === e.status)?.label}</Badge></div>
-                <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-slate-100 dark:bg-night-700"><div className="h-full rounded-full bg-rose-500" style={{ width: `${(filled / EQUIPMENT_SECTIONS.length) * 100}%` }} /></div>
+                <div className="mt-1.5 h-1.5 overflow-hidden rounded-full bg-slate-100 dark:bg-white/[.07]"><div className="h-full rounded-full bg-rose-500" style={{ width: `${(filled / EQUIPMENT_SECTIONS.length) * 100}%` }} /></div>
                 <div className="mt-2 text-[11px] text-slate-500">{e.relatedCourseIds.length} related course{e.relatedCourseIds.length === 1 ? '' : 's'}</div>
               </Link>
             );
@@ -119,7 +119,7 @@ export function EquipmentDetail() {
         </div>
         <div className="space-y-3">
           {EQUIPMENT_SECTIONS.map((s) => (
-            <Card key={s.key} id={`sec-${s.key}`} className="print-avoid p-5">
+            <Card solid key={s.key} id={`sec-${s.key}`} className="print-avoid p-5">
               <h2 className="mb-2 font-semibold">{s.label}</h2>
               {editing ? <MarkdownEditor value={e.sections[s.key] ?? ''} onSave={(v) => update('equipment', e.id, { sections: { ...e.sections, [s.key]: v } })} minHeight={110} defaultMode="write" />
                 : e.sections[s.key]?.trim() ? <MarkdownView content={e.sections[s.key]} compact /> : <p className="text-sm italic text-slate-400">Not written yet.</p>}
@@ -132,12 +132,12 @@ export function EquipmentDetail() {
           <div className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">Sections</div>
           <ul className="space-y-0.5 text-sm">{EQUIPMENT_SECTIONS.map((s) => (
             <li key={s.key}><button type="button" onClick={() => document.getElementById(`sec-${s.key}`)?.scrollIntoView({ behavior: 'smooth' })} className="flex w-full items-center gap-2 rounded px-1 py-0.5 text-left hover:text-blue-600">
-              <span className={cx('h-1.5 w-1.5 rounded-full', e.sections[s.key]?.trim() ? 'bg-emerald-500' : 'bg-slate-300 dark:bg-night-600')} />{s.label}</button></li>
+              <span className={cx('h-1.5 w-1.5 rounded-full', e.sections[s.key]?.trim() ? 'bg-emerald-500' : 'bg-slate-300 dark:bg-white/[.15]')} />{s.label}</button></li>
           ))}</ul>
         </Card>
         <Card className="p-4">
           <div className="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">Related courses</div>
-          {rel.map((c) => <Link key={c.id} to={`/courses/${c.id}`} className="block rounded-lg px-2 py-1 text-sm hover:bg-slate-50 hover:text-blue-600 dark:hover:bg-night-800">{courseLabel(c)}</Link>)}
+          {rel.map((c) => <Link key={c.id} to={`/courses/${c.id}`} className="block rounded-lg px-2 py-1 text-sm hover:bg-slate-50 hover:text-blue-600 dark:hover:bg-white/[.05]">{courseLabel(c)}</Link>)}
           {!rel.length && <p className="text-xs text-slate-500">None linked.</p>}
           {editing && (
             <details className="mt-2"><summary className="cursor-pointer text-xs font-semibold text-blue-600">Link courses…</summary>

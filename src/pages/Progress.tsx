@@ -42,7 +42,7 @@ export function ProgressPage() {
       </div>
       <Card className="overflow-x-auto">
         <table className="w-full min-w-[900px] text-sm">
-          <thead className="border-b border-slate-200 bg-slate-50 text-left text-[11px] uppercase tracking-wide text-slate-500 dark:border-night-700 dark:bg-night-800">
+          <thead className="border-b border-slate-200 bg-slate-50 text-left text-[11px] uppercase tracking-wide text-slate-500 dark:border-white/[.08] dark:bg-white/[.04]">
             <tr>{['Course', 'Level', 'Verification', 'Preparation status', 'Topics', 'Lessons', 'Practicals', 'Teaching prep', 'Personal study'].map((h) => <th key={h} className="px-3 py-2.5">{h}</th>)}</tr>
           </thead>
           <tbody>
@@ -50,11 +50,11 @@ export function ProgressPage() {
               const p = A.progress.get(c.id)!;
               const acc = levelAccent(A.levelOf(c.levelId));
               return (
-                <tr key={c.id} className="border-b border-slate-100 dark:border-night-700">
+                <tr key={c.id} className="border-b border-slate-100 dark:border-white/[.08]">
                   <td className="px-3 py-2"><Link to={`/courses/${c.id}`} className="font-semibold hover:text-blue-600">{c.name}</Link><div className="font-mono text-[11px] text-slate-500">{c.code ?? '—'}</div></td>
                   <td className="px-3 py-2 text-xs">{A.levelOf(c.levelId)?.name}</td>
                   <td className="px-3 py-2"><VerificationBadge v={c.verification} /></td>
-                  <td className="px-3 py-2"><select aria-label={`Status for ${c.name}`} value={c.prepStatus} onChange={(e) => update('courses', c.id, { prepStatus: e.target.value as PrepStatus })} className="rounded-lg border border-slate-200 bg-transparent px-2 py-1 text-xs dark:border-night-600">
+                  <td className="px-3 py-2"><select aria-label={`Status for ${c.name}`} value={c.prepStatus} onChange={(e) => update('courses', c.id, { prepStatus: e.target.value as PrepStatus })} className="rounded-lg border border-slate-200 bg-transparent px-2 py-1 text-xs dark:border-white/[.12]">
                     {PREP_STATUS.map((s) => <option key={s.value} value={s.value}>{s.label}</option>)}</select></td>
                   <td className="px-3 py-2 text-center">{p.topicsPrepared}/{p.topics}</td>
                   <td className="px-3 py-2 text-center">{p.lessonsCompleted}/{p.lessons}</td>

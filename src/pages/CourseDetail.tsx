@@ -107,7 +107,7 @@ export function CourseDetail() {
             </div>
           </div>
         </div>
-        <div className="no-print scroll-thin flex gap-1 overflow-x-auto border-t border-slate-100 px-3 dark:border-night-700" role="tablist">
+        <div className="no-print scroll-thin flex gap-1 overflow-x-auto border-t border-slate-100 px-3 dark:border-white/[.08]" role="tablist">
           {TABS.map((t) => (
             <button key={t.id} type="button" role="tab" aria-selected={tab === t.id} onClick={() => setTab(t.id)}
               className={cx('relative flex shrink-0 items-center gap-1.5 px-3 py-3 text-[13px] font-semibold transition focus-ring',
@@ -155,14 +155,14 @@ function EditableBlock({ course, field, label, hint }: { course: Course; field: 
   const [edit, setEdit] = useState(false);
   const value = String(course[field] ?? '');
   return (
-    <Card className="print-avoid p-5">
+    <Card solid className="print-avoid p-5">
       <div className="mb-2 flex items-center justify-between">
         <h3 className="font-semibold">{label}</h3>
         <Button size="sm" variant={edit ? 'primary' : 'ghost'} onClick={() => setEdit(!edit)}>{edit ? 'Done' : <><Pencil size={13} />Edit</>}</Button>
       </div>
       {edit ? <MarkdownEditor value={value} onSave={(v) => update('courses', course.id, { [field]: v })} minHeight={140} defaultMode="write" />
         : value.trim() ? <MarkdownView content={value} compact />
-          : <p className="rounded-xl border border-dashed border-slate-200 px-3 py-3 text-sm italic text-slate-400 dark:border-night-600">{hint}</p>}
+          : <p className="rounded-xl border border-dashed border-slate-200 px-3 py-3 text-sm italic text-slate-400 dark:border-white/[.12]">{hint}</p>}
     </Card>
   );
 }
@@ -217,7 +217,7 @@ function NotesTab({ course, topics, lessons }: { course: Course; topics: import(
           <h3 className="mb-2 text-sm font-bold text-slate-500">{t.title}</h3>
           <div className="grid gap-2 md:grid-cols-2">
             {live.filter((l) => l.topicId === t.id).map((l) => (
-              <Link key={l.id} to={`/courses/${course.id}/lessons/${l.id}`} className="card-hover flex items-center gap-3 rounded-xl border border-slate-200 p-3 dark:border-night-700">
+              <Link key={l.id} to={`/courses/${course.id}/lessons/${l.id}`} className="card-hover flex items-center gap-3 rounded-xl border border-slate-200 p-3 dark:border-white/[.08]">
                 <BookOpen size={18} className={l.completed ? 'text-emerald-500' : 'text-blue-500'} />
                 <span className="min-w-0 flex-1"><span className="block truncate font-semibold">{l.title}</span><span className="text-[11px] text-slate-500">{l.content.split(/\s+/).filter(Boolean).length} words · {l.status}</span></span>
                 {l.completed && <Badge tone="emerald">Complete</Badge>}
@@ -246,7 +246,7 @@ function LabsTab({ course }: { course: Course }) {
   const [open, setOpen] = useState(false);
   return (
     <Section title="Laboratory & practical activities" action={<Button size="sm" variant="primary" onClick={() => setOpen(true)}><Plus size={14} />New practical</Button>}>
-      {course.practicalSummary && <p className="mb-3 rounded-xl bg-slate-50 px-3 py-2 text-sm dark:bg-night-800">Source: “{course.practicalSummary}”</p>}
+      {course.practicalSummary && <p className="mb-3 rounded-xl bg-slate-50 px-3 py-2 text-sm dark:bg-white/[.04]">Source: “{course.practicalSummary}”</p>}
       {list.length ? <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">{list.map((p) => <PracticalCard key={p.id} p={p} />)}</div>
         : <p className="text-sm text-slate-500">No practical activities recorded for this course.</p>}
       <NewPracticalForm open={open} onClose={() => setOpen(false)} courseId={course.id} />
@@ -287,7 +287,7 @@ function AssessTab({ course, kinds }: { course: Course; kinds: string[] }) {
       {!list.length ? <p className="text-sm text-slate-500">None yet. Build one by selecting questions from the question bank.</p> : (
         <div className="grid gap-2 md:grid-cols-2">
           {list.map((a) => (
-            <Link key={a.id} to={`/assessments?open=${a.id}`} className="card-hover flex items-center gap-3 rounded-xl border border-slate-200 p-3 dark:border-night-700">
+            <Link key={a.id} to={`/assessments?open=${a.id}`} className="card-hover flex items-center gap-3 rounded-xl border border-slate-200 p-3 dark:border-white/[.08]">
               <ClipboardCheck size={18} className="text-purple-500" /><span className="flex-1 font-semibold">{a.title}</span><Badge>{a.questionIds.length} questions</Badge>
             </Link>
           ))}

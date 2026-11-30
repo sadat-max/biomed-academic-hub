@@ -6,30 +6,186 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ───────────────────────── Design tokens ───────────────────────── */
+:root {
+  --bg: #eef4fc;
+  --bg-2: #e3edfa;
+  --glass: rgba(255, 255, 255, 0.82);
+  --glass-strong: rgba(255, 255, 255, 0.94);
+  --glass-solid: #ffffff;
+  --glass-border: rgba(20, 60, 140, 0.11);
+  --glass-hi: rgba(255, 255, 255, 0.9);
+  --text: #08152d;
+  --text-2: #475569;
+  --blue: #006bff;
+  --cyan: #00bfe8;
+  --violet: #9333ea;
+  --magenta: #c026d3;
+  --emerald: #009e65;
+  --shadow: 0 1px 2px rgba(8, 21, 45, 0.04), 0 12px 32px -14px rgba(30, 64, 175, 0.22);
+  --shadow-lift: 0 2px 6px rgba(8, 21, 45, 0.05), 0 24px 48px -18px rgba(30, 64, 175, 0.32);
+  --glow: rgba(0, 107, 255, 0.22);
+  --blur: 18px;
+}
+.dark {
+  --bg: #030711;
+  --bg-2: #060d1f;
+  --glass: rgba(15, 30, 55, 0.66);
+  --glass-strong: rgba(12, 24, 46, 0.86);
+  --glass-solid: #0a1428;
+  --glass-border: rgba(140, 200, 255, 0.16);
+  --glass-hi: rgba(160, 210, 255, 0.10);
+  --text: #f5f8ff;
+  --text-2: #b0c2da;
+  --blue: #007bff;
+  --cyan: #00e5ff;
+  --violet: #a855f7;
+  --magenta: #d946ef;
+  --emerald: #00e6a0;
+  --shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 18px 40px -18px rgba(0, 0, 0, 0.8);
+  --shadow-lift: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 30px 60px -20px rgba(0, 0, 0, 0.9), 0 0 0 1px rgba(0, 229, 255, 0.08);
+  --glow: rgba(0, 229, 255, 0.28);
+}
+
 @layer base {
-  html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
-  body { @apply font-sans; font-feature-settings: 'cv11', 'ss01'; }
-  ::selection { @apply bg-blue-600/20 dark:bg-blue-400/30; }
+  html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; background: var(--bg); }
+  body { @apply font-sans; font-feature-settings: 'cv11', 'ss01'; color: var(--text); background: var(--bg); }
+  ::selection { background: color-mix(in srgb, var(--cyan) 30%, transparent); }
   :focus-visible { outline: none; }
 }
+
+@layer components {
+  /* Translucent glass surface — opaque enough to keep text crisp. */
+  .glass {
+    background: var(--glass);
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow), inset 0 1px 0 var(--glass-hi);
+    -webkit-backdrop-filter: blur(var(--blur)) saturate(150%);
+    backdrop-filter: blur(var(--blur)) saturate(150%);
+  }
+  .glass-strong { @apply glass; background: var(--glass-strong); }
+  /* Calm surface for academic reading: no translucency, no glow. */
+  /* Sidebar: glass navy with a cyan edge line and soft violet reflections. */
+  .sidebar-glass {
+    background: linear-gradient(180deg, rgba(255,255,255,.88), rgba(244,248,255,.84));
+    border: 1px solid var(--glass-border);
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(var(--blur)) saturate(150%); -webkit-backdrop-filter: blur(var(--blur)) saturate(150%);
+  }
+  .dark .sidebar-glass {
+    background: linear-gradient(180deg, rgba(9,20,42,.86), rgba(6,13,31,.9));
+    box-shadow: inset -1px 0 0 rgba(0,229,255,.22), 0 24px 60px -24px rgba(0,0,0,.9);
+  }
+  .sidebar-glass::after {
+    content: ''; position: absolute; top: 8%; bottom: 8%; right: 0; width: 1px; pointer-events: none;
+    background: linear-gradient(180deg, transparent, var(--cyan), var(--violet), transparent); opacity: .55;
+  }
+  .reading-surface { background: var(--glass-solid); border: 1px solid var(--glass-border); box-shadow: var(--shadow); }
+
+  /* Iridescent hairline edge */
+  .edge-iri { position: relative; }
+  .edge-iri::before {
+    content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+    background: linear-gradient(135deg, color-mix(in srgb, var(--cyan) 55%, transparent), transparent 35%, transparent 65%, color-mix(in srgb, var(--violet) 55%, transparent));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+    opacity: .55;
+  }
+
+  /* Cursor spotlight + edge glow (vars set by the pointer tracker in lib/pointer.ts). */
+  .spot { position: relative; isolation: isolate; --mx: 50%; --my: 50%; --o: 0; }
+  .spot > .spot-light, .spot::after { pointer-events: none; }
+  .spot::after {
+    content: ''; position: absolute; inset: 0; border-radius: inherit; z-index: 3;
+    background:
+      radial-gradient(420px circle at var(--mx) var(--my), color-mix(in srgb, var(--glow) 55%, transparent), transparent 45%);
+    opacity: var(--o); transition: opacity .35s ease; mix-blend-mode: soft-light;
+  }
+  .dark .spot::after { mix-blend-mode: screen; background: radial-gradient(380px circle at var(--mx) var(--my), color-mix(in srgb, var(--glow) 40%, transparent), transparent 45%); }
+  .spot > .spot-edge {
+    position: absolute; inset: 0; border-radius: inherit; padding: 1px; z-index: 4; pointer-events: none;
+    background: radial-gradient(260px circle at var(--mx) var(--my), var(--glow), transparent 60%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+    opacity: var(--o); transition: opacity .35s ease;
+  }
+
+  /* 3D tilt (only applied while the pointer is over the card). */
+  .tilt { transform: perspective(1200px) translateZ(0); transition: transform .55s cubic-bezier(.2,.8,.2,1), box-shadow .4s ease; will-change: transform; }
+  .tilt.is-active {
+    transform: perspective(1200px) rotateX(calc(var(--py, 0) * -9deg)) rotateY(calc(var(--px, 0) * 9deg)) translateY(-6px) scale(1.018);
+    transition: transform .12s linear, box-shadow .3s ease;
+    box-shadow: var(--shadow-lift);
+  }
+  .tilt [data-depth], .parallax [data-depth] {
+    transform: translate3d(calc(var(--px, 0) * var(--d, 10) * 1px), calc(var(--py, 0) * var(--d, 10) * 1px), 0);
+    transition: transform .6s cubic-bezier(.2,.8,.2,1);
+  }
+  .tilt.is-active [data-depth], .parallax.is-active [data-depth] { transition: transform .15s linear; }
+
+  /* Liquid glass buttons */
+  .btn-liquid { position: relative; overflow: hidden; isolation: isolate; }
+  .btn-liquid::after {
+    content: ''; position: absolute; inset: -2px; z-index: -1; pointer-events: none;
+    background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.45) 50%, transparent 70%);
+    transform: translateX(-120%); transition: transform .7s ease;
+  }
+  .btn-liquid:hover::after { transform: translateX(120%); }
+  .btn-liquid:hover .lucide-arrow-right, .btn-liquid:hover .lucide-chevron-right { transform: translateX(3px); }
+  .btn-liquid .lucide-arrow-right, .btn-liquid .lucide-chevron-right { transition: transform .25s ease; }
+
+  .text-grad-bio {
+    background: linear-gradient(100deg, var(--blue), var(--cyan), #7dd3fc, var(--cyan), var(--blue));
+    background-size: 250% 100%;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    animation: sheen 6s ease-in-out infinite;
+  }
+}
+
 @layer utilities {
-  .focus-ring { @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-blue-400 dark:focus-visible:ring-offset-night-900; }
+  .focus-ring { @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-cyan-300 dark:focus-visible:ring-offset-night-900; }
   .scroll-thin { scrollbar-width: thin; scrollbar-color: rgb(148 163 184 / .35) transparent; }
   .grid-bg {
     background-image: linear-gradient(to right, rgb(255 255 255 / .09) 1px, transparent 1px), linear-gradient(to bottom, rgb(255 255 255 / .09) 1px, transparent 1px);
     background-size: 18px 18px;
   }
-  .card-hover { @apply transition duration-200 hover:-translate-y-1 hover:shadow-lift hover:border-blue-300 dark:hover:border-blue-500/50; }
+  .card-hover { @apply transition duration-300 hover:-translate-y-1; }
+  .card-hover:hover { box-shadow: var(--shadow-lift); border-color: color-mix(in srgb, var(--cyan) 40%, transparent); }
+  .text-soft { color: var(--text-2); }
 }
+
+@keyframes sheen { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+@keyframes drift { 0% { transform: translate3d(0,0,0); } 50% { transform: translate3d(2%, -1.5%, 0); } 100% { transform: translate3d(0,0,0); } }
+@keyframes trail { from { stroke-dashoffset: 1200; } to { stroke-dashoffset: 0; } }
+@keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+.anim-drift { animation: drift 22s ease-in-out infinite; }
+/* Weaker devices (set in lib/pointer.ts): lighter blur, static ambient light. */
+.lite { --blur: 9px; }
+.lite .anim-drift { animation: none; }
+.anim-trail { stroke-dasharray: 1200; animation: trail 2.4s cubic-bezier(.2,.8,.2,1) both; }
+.anim-floaty { animation: floaty 7s ease-in-out infinite; }
+
 .flash { animation: flash 1.6s ease-out; border-radius: 12px; }
-@keyframes flash { 0%, 40% { box-shadow: 0 0 0 4px rgb(59 130 246 / .45); } 100% { box-shadow: 0 0 0 0 transparent; } }
+@keyframes flash { 0%, 40% { box-shadow: 0 0 0 4px rgb(0 191 232 / .45); } 100% { box-shadow: 0 0 0 0 transparent; } }
 .dark .katex { color: #e2e8f0; }
 
+/* Touch devices & reduced motion: no tilt, lighter blur, no continuous animation. */
+@media (hover: none) {
+  .tilt.is-active { transform: none; }
+  :root { --blur: 10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+  .tilt.is-active { transform: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root, .dark { --glass: var(--glass-solid); --glass-strong: var(--glass-solid); }
+}
+
 @media print {
-  .no-print, header, aside, footer { display: none !important; }
-  body, main { background: #fff !important; color: #000 !important; }
+  .no-print, header, aside, footer, .ambient { display: none !important; }
+  html, body, main { background: #fff !important; color: #000 !important; }
   main { padding: 0 !important; max-width: none !important; }
-  .lg\:pl-\[280px\], .lg\:pl-\[76px\] { padding-left: 0 !important; }
+  .lg\:pl-\[288px\], .lg\:pl-\[88px\] { padding-left: 0 !important; }
+  .glass, .glass-strong, .reading-surface { background: #fff !important; box-shadow: none !important; backdrop-filter: none !important; }
   .print-break { break-before: page; }
   .print-avoid { break-inside: avoid; }
   .dark * { color: #000 !important; background: transparent !important; border-color: #ccc !important; }

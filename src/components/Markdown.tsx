@@ -148,13 +148,13 @@ export function MarkdownEditor({ value, onChange, onSave, autosave = true, minHe
   ];
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-night-600 dark:bg-night-900"
+    <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-white/[.12] dark:bg-night-900"
       onDragOver={(e) => e.preventDefault()} onDrop={(e) => { e.preventDefault(); onFile(e.dataTransfer.files[0]); }}>
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 bg-slate-50/80 px-2 py-1.5 dark:border-night-700 dark:bg-night-850">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 bg-slate-50/80 px-2 py-1.5 dark:border-white/[.08] dark:bg-night-850">
         <div className="flex flex-wrap items-center gap-0.5">
           {tools.map(([icon, label, fn]) => (
             <button key={label} type="button" title={label} aria-label={label} onClick={fn} disabled={mode === 'preview'}
-              className="rounded-lg p-1.5 text-slate-500 transition hover:bg-white hover:text-blue-600 focus-ring disabled:opacity-30 dark:text-slate-400 dark:hover:bg-night-700 dark:hover:text-blue-300">{icon}</button>
+              className="rounded-lg p-1.5 text-slate-500 transition hover:bg-white hover:text-blue-600 focus-ring disabled:opacity-30 dark:text-slate-400 dark:hover:bg-white/[.07] dark:hover:text-blue-300">{icon}</button>
           ))}
           <input ref={file} type="file" accept="image/*,video/*" hidden onChange={(e) => { onFile(e.target.files?.[0]); e.target.value = ''; }} />
         </div>
@@ -179,7 +179,7 @@ export function MarkdownEditor({ value, onChange, onSave, autosave = true, minHe
             style={{ minHeight }} />
         )}
         {mode !== 'write' && (
-          <div className={cx('overflow-auto p-4', mode === 'split' && 'border-t border-slate-100 md:border-l md:border-t-0 dark:border-night-700')} style={{ minHeight, maxHeight: mode === 'split' ? 640 : undefined }}>
+          <div className={cx('overflow-auto p-4', mode === 'split' && 'border-t border-slate-100 md:border-l md:border-t-0 dark:border-white/[.08]')} style={{ minHeight, maxHeight: mode === 'split' ? 640 : undefined }}>
             <MarkdownView content={text} compact />
           </div>
         )}

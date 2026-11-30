@@ -50,7 +50,7 @@ export function ResourceForm({ open, onClose, resource, defaults }: { open: bool
       footer={<><Button onClick={onClose}>Cancel</Button><Button variant="primary" onClick={save}>Save resource</Button></>}>
       <div className="grid gap-4 sm:grid-cols-2">
         <label onDragOver={(e) => { e.preventDefault(); setDrag(true); }} onDragLeave={() => setDrag(false)} onDrop={(e) => { e.preventDefault(); setDrag(false); pick(e.dataTransfer.files[0]); }}
-          className={cx('flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed p-6 text-center transition sm:col-span-2', drag ? 'border-blue-500 bg-blue-50 dark:bg-blue-500/10' : 'border-slate-300 hover:border-blue-400 dark:border-night-600')}>
+          className={cx('flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed p-6 text-center transition sm:col-span-2', drag ? 'border-blue-500 bg-blue-50 dark:bg-blue-500/10' : 'border-slate-300 hover:border-blue-400 dark:border-white/[.12]')}>
           <UploadCloud size={28} className="text-blue-500" />
           <span className="mt-2 text-sm font-semibold">{file ? file.name : f.fileName ? `Current file: ${f.fileName} (drop to replace)` : 'Drag and drop a file here, or click to browse'}</span>
           <span className="text-xs text-slate-500">PDF, PowerPoint, Word, images, video — stored in this browser (IndexedDB). Max 50 MB.</span>
@@ -64,9 +64,9 @@ export function ResourceForm({ open, onClose, resource, defaults }: { open: bool
         <div className="sm:col-span-2">
           <span className="mb-1 block text-xs font-semibold uppercase tracking-wide text-slate-500">Attach to courses (one resource, many courses — no duplication)</span>
           <Input value={courseQ} onChange={(e) => setCourseQ(e.target.value)} placeholder="Filter courses…" className="mb-2 !py-1.5" />
-          <div className="grid max-h-48 gap-1 overflow-y-auto rounded-xl border border-slate-200 p-2 sm:grid-cols-2 dark:border-night-700">
+          <div className="grid max-h-48 gap-1 overflow-y-auto rounded-xl border border-slate-200 p-2 sm:grid-cols-2 dark:border-white/[.08]">
             {courses.map((c) => (
-              <label key={c.id} className="flex items-center gap-2 rounded-lg px-2 py-1 text-sm hover:bg-slate-50 dark:hover:bg-night-800">
+              <label key={c.id} className="flex items-center gap-2 rounded-lg px-2 py-1 text-sm hover:bg-slate-50 dark:hover:bg-white/[.05]">
                 <input type="checkbox" checked={(f.courseIds ?? []).includes(c.id)} onChange={() => toggleCourse(c.id)} className="accent-blue-600" />
                 <span className="truncate">{courseLabel(c)}</span>
               </label>
@@ -108,7 +108,7 @@ export function ResourceList({ resources }: { resources: Resource[] }) {
       <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
         {resources.map((r) => (
           <Card key={r.id} id={r.id} className="flex gap-3 p-3">
-            <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-slate-100 text-slate-500 dark:bg-night-800"><Thumb r={r} /></div>
+            <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-slate-100 text-slate-500 dark:bg-white/[.04]"><Thumb r={r} /></div>
             <div className="min-w-0 flex-1">
               <div className="truncate font-semibold">{r.title}</div>
               <div className="mt-0.5 flex flex-wrap gap-1"><Badge>{r.type}</Badge>{r.fileId && <Badge tone="cyan">{(r.size / 1024 / 1024).toFixed(2)} MB</Badge>}</div>

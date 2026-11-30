@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { useSearchParams } from 'react-router-dom';
 import { Brain, Pause, Play, Plus, Presentation, RotateCcw, Trash2, X } from 'lucide-react';
 import { useInterview, useMocks } from '../data/hooks';
@@ -24,7 +25,7 @@ function ItemCard({ it }: { it: InterviewItem }) {
           options={CONF.map((c, i) => ({ value: String(i), label: c }))} />
         <button type="button" aria-label="Delete question" onClick={async () => { if (confirmDelete('this interview question')) { await remove('interview', it.id); toast('Deleted'); } }} className="p-1 text-slate-400 hover:text-rose-600"><Trash2 size={15} /></button>
       </div>
-      <div className="mt-2 flex gap-1">{[0, 1, 2, 3].map((i) => <span key={i} className={cx('h-1.5 flex-1 rounded-full', i < it.confidence ? 'bg-emerald-500' : 'bg-slate-200 dark:bg-night-700')} />)}</div>
+      <div className="mt-2 flex gap-1">{[0, 1, 2, 3].map((i) => <span key={i} className={cx('h-1.5 flex-1 rounded-full', i < it.confidence ? 'bg-emerald-500' : 'bg-slate-200 dark:bg-white/[.07]')} />)}</div>
       {open && (
         <div className="mt-4 space-y-3">
           <Field label="Question"><Input defaultValue={it.question} onBlur={(e) => update('interview', it.id, { question: e.target.value })} /></Field>
@@ -69,9 +70,10 @@ function Presenter({ m, onClose }: { m: MockSession; onClose: () => void }) {
   const [run, setRun] = useState(false);
   useEffect(() => { if (!run) return; const t = setInterval(() => setSec((s) => s - 1), 1000); return () => clearInterval(t); }, [run]);
   const mm = Math.floor(Math.abs(sec) / 60), ss = Math.abs(sec) % 60;
-  return (
+  // Portalled to <body> so glass/tilt ancestors (which create containing blocks) can't trap the fullscreen view.
+  return createPortal(
     <div className="fixed inset-0 z-[90] flex flex-col bg-white dark:bg-night-950">
-      <div className="flex items-center justify-between border-b border-slate-200 px-6 py-3 dark:border-night-700">
+      <div className="flex items-center justify-between border-b border-slate-200 px-6 py-3 dark:border-white/[.08]">
         <div><div className="text-xs text-slate-500">Mock teaching session · {m.audience}</div><div className="text-lg font-bold">{m.title}</div></div>
         <div className="flex items-center gap-3">
           <span className={cx('font-mono text-3xl font-bold', sec < 0 ? 'text-rose-600' : sec < 60 ? 'text-amber-500' : 'text-emerald-600')}>{sec < 0 ? '-' : ''}{mm}:{String(ss).padStart(2, '0')}</span>
@@ -81,7 +83,8 @@ function Presenter({ m, onClose }: { m: MockSession; onClose: () => void }) {
         </div>
       </div>
       <div className="flex-1 overflow-y-auto px-6 py-8"><div className="mx-auto max-w-3xl"><MarkdownView content={m.outline} /></div></div>
-    </div>
+    </div>,
+    document.body,
   );
 }
 
@@ -113,10 +116,10 @@ export function InterviewPage() {
               <p className="mt-2 text-[11px] text-slate-500">Average of your self-rated confidence across {items.length} questions.</p>
             </Card>
             <Card className="p-2">
-              <button type="button" onClick={() => setCat('')} className={cx('w-full rounded-lg px-3 py-1.5 text-left text-sm', !cat ? 'bg-blue-50 font-semibold text-blue-700 dark:bg-blue-500/15 dark:text-blue-200' : 'hover:bg-slate-50 dark:hover:bg-night-800')}>All categories ({items.length})</button>
+              <button type="button" onClick={() => setCat('')} className={cx('w-full rounded-lg px-3 py-1.5 text-left text-sm', !cat ? 'bg-blue-50 font-semibold text-blue-700 dark:bg-blue-500/15 dark:text-blue-200' : 'hover:bg-slate-50 dark:hover:bg-white/[.05]')}>All categories ({items.length})</button>
               {INTERVIEW_CATEGORIES.map((c) => {
                 const cs = items.filter((i) => i.category === c);
-                return <button key={c} type="button" onClick={() => setCat(c)} className={cx('flex w-full items-center justify-between rounded-lg px-3 py-1.5 text-left text-sm', cat === c ? 'bg-blue-50 font-semibold text-blue-700 dark:bg-blue-500/15 dark:text-blue-200' : 'hover:bg-slate-50 dark:hover:bg-night-800')}><span className="truncate">{c}</span><span className="text-xs text-slate-400">{cs.length}</span></button>;
+                return <button key={c} type="button" onClick={() => setCat(c)} className={cx('flex w-full items-center justify-between rounded-lg px-3 py-1.5 text-left text-sm', cat === c ? 'bg-blue-50 font-semibold text-blue-700 dark:bg-blue-500/15 dark:text-blue-200' : 'hover:bg-slate-50 dark:hover:bg-white/[.05]')}><span className="truncate">{c}</span><span className="text-xs text-slate-400">{cs.length}</span></button>;
               })}
             </Card>
           </div>
@@ -133,7 +136,7 @@ export function InterviewPage() {
       ) : (
         <div>
           <div className="mb-4 flex items-center justify-between"><p className="text-sm text-slate-500">Organise short lecture demonstrations on any topic, then rehearse them with the built-in timer.</p><Button variant="primary" onClick={() => setMockOpen('new')}><Plus size={16} />New mock session</Button></div>
-          {!mocks.length && <p className="rounded-2xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500 dark:border-night-600">No mock sessions yet.</p>}
+          {!mocks.length && <p className="rounded-2xl border border-dashed border-slate-300 p-8 text-center text-sm text-slate-500 dark:border-white/[.12]">No mock sessions yet.</p>}
           <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
             {mocks.map((m) => (
               <Card key={m.id} className="p-5">
