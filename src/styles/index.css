@@ -1,0 +1,37 @@
+@import '@fontsource-variable/plus-jakarta-sans';
+@import '@fontsource-variable/jetbrains-mono';
+@import 'katex/dist/katex.min.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  body { @apply font-sans; font-feature-settings: 'cv11', 'ss01'; }
+  ::selection { @apply bg-blue-600/20 dark:bg-blue-400/30; }
+  :focus-visible { outline: none; }
+}
+@layer utilities {
+  .focus-ring { @apply focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:ring-offset-white dark:focus-visible:ring-blue-400 dark:focus-visible:ring-offset-night-900; }
+  .scroll-thin { scrollbar-width: thin; scrollbar-color: rgb(148 163 184 / .35) transparent; }
+  .grid-bg {
+    background-image: linear-gradient(to right, rgb(255 255 255 / .09) 1px, transparent 1px), linear-gradient(to bottom, rgb(255 255 255 / .09) 1px, transparent 1px);
+    background-size: 18px 18px;
+  }
+  .card-hover { @apply transition duration-200 hover:-translate-y-1 hover:shadow-lift hover:border-blue-300 dark:hover:border-blue-500/50; }
+}
+.flash { animation: flash 1.6s ease-out; border-radius: 12px; }
+@keyframes flash { 0%, 40% { box-shadow: 0 0 0 4px rgb(59 130 246 / .45); } 100% { box-shadow: 0 0 0 0 transparent; } }
+.dark .katex { color: #e2e8f0; }
+
+@media print {
+  .no-print, header, aside, footer { display: none !important; }
+  body, main { background: #fff !important; color: #000 !important; }
+  main { padding: 0 !important; max-width: none !important; }
+  .lg\:pl-\[280px\], .lg\:pl-\[76px\] { padding-left: 0 !important; }
+  .print-break { break-before: page; }
+  .print-avoid { break-inside: avoid; }
+  .dark * { color: #000 !important; background: transparent !important; border-color: #ccc !important; }
+  .prose { max-width: none !important; }
+}
