@@ -17,9 +17,33 @@ const t = (name: TableName | 'files') => (db as any)[name] as import('dexie').Ta
 
 export async function seedIfEmpty(): Promise<boolean> {
   const seeded = await db.prefs.get('seedVersion');
-  if (seeded) return false;
+  if (seeded) {
+    if (Number(seeded.value) < 2) await upgradeInterviewBank();
+    return false;
+  }
   await insertSeed(false);
   return true;
+}
+
+/**
+ * Seed v2: adds the interview question bank and fills model answers into starter questions
+ * whose answer is still empty. Never overwrites anything the user has written, never re-adds other content.
+ */
+export async function upgradeInterviewBank(): Promise<number> {
+  const seedItems = buildSeedInterview();
+  let changed = 0;
+  await db.transaction('rw', [db.interview, db.prefs], async () => {
+    for (const item of seedItems) {
+      const existing = await db.interview.get(item.id);
+      if (!existing) {
+        if (item.id.startsWith('iv-bank-')) { await db.interview.add(item); changed++; }
+      } else if (!existing.answer?.trim() && item.answer) {
+        await db.interview.update(item.id, { answer: item.answer, updatedAt: Date.now() }); changed++;
+      }
+    }
+    await db.prefs.put({ key: 'seedVersion', value: SEED_VERSION });
+  });
+  return changed;
 }
 
 /** Adds seed records that are missing. Never overwrites or deletes existing records. */

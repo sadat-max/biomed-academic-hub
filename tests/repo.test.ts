@@ -5,6 +5,24 @@ import { create, createLesson, deleteCourse, deleteTopic, exportData, importData
 beforeEach(async () => { await db.delete(); await db.open(); });
 
 describe('local persistence and content management', () => {
+  it('upgrades a v1 database with the interview bank without overwriting user answers or restoring deleted content', async () => {
+    await seedIfEmpty();
+    // Simulate a v1 install: starter questions only, empty answers, one user answer, one deleted course.
+    await db.interview.filter((i) => i.id.startsWith('iv-bank-')).delete();
+    await db.interview.toCollection().modify({ answer: '' });
+    await db.interview.update('iv-starter-1', { answer: 'My own answer' });
+    await db.courses.delete('gst-04111');
+    await db.prefs.put({ key: 'seedVersion', value: 1 });
+
+    expect(await seedIfEmpty()).toBe(false);
+    expect((await db.interview.get('iv-starter-1'))!.answer).toBe('My own answer');
+    expect((await db.interview.get('iv-starter-2'))!.answer.length).toBeGreaterThan(100);
+    expect(await db.interview.count()).toBeGreaterThan(50);
+    expect(await db.interview.filter((i) => !i.answer.trim()).count()).toBe(0);
+    expect(await db.courses.get('gst-04111')).toBeUndefined();
+    expect((await db.prefs.get('seedVersion'))!.value).toBe(2);
+  });
+
   it('seeds once and persists across database re-open', async () => {
     expect(await seedIfEmpty()).toBe(true);
     expect(await seedIfEmpty()).toBe(false);

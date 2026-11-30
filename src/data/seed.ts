@@ -1,3 +1,4 @@
+import { INTERVIEW_BANK, STARTER_ANSWERS } from './interviewBank';
 /**
  * Initial curriculum, extracted from the attached chat transcript (11/30/2026).
  * Everything here is marked Pending Verification or Supplementary. Nothing official is invented:
@@ -7,7 +8,7 @@ import type {
   Course, CurriculumSource, Equipment, Formula, InterviewItem, Level, Practical, PracticalSections, Semester, Topic,
 } from './types';
 
-export const SEED_VERSION = 1;
+export const SEED_VERSION = 2;
 export const TRANSCRIPT_SOURCE_ID = 'src-transcript-2026-11-30';
 
 const T0 = Date.UTC(2026, 10, 30, 9, 0, 0);
@@ -566,7 +567,7 @@ export function buildSeedFormulas(): Formula[] {
   }));
 }
 
-/** Interview prompts (questions only; answers are left for the user to prepare). */
+/** Interview prompts with model answers (study aids to personalise), plus the Tanzanian interview bank. */
 export function buildSeedInterview(): InterviewItem[] {
   const q: [string, string][] = [
     ['Biomedical Engineering technical', 'What is the role of a biomedical engineer in a hospital?'],
@@ -582,5 +583,8 @@ export function buildSeedInterview(): InterviewItem[] {
     ['General academic interview', 'Why do you want to work as a Tutorial Assistant?'],
     ['Teaching demonstrations', 'Prepare a 10-minute explanation of Ohm\'s Law for NTA Level 4 students.'],
   ];
-  return q.map(([category, question], i) => ({ id: `iv-starter-${i + 1}`, category, question, answer: '', notes: '', confidence: 0, ...stamp }));
+  const starters: InterviewItem[] = q.map(([category, question], i) => ({
+    id: `iv-starter-${i + 1}`, category, question, answer: STARTER_ANSWERS[`iv-starter-${i + 1}`] ?? '', notes: '', confidence: 0, ...stamp,
+  }));
+  return [...starters, ...INTERVIEW_BANK.map((b) => ({ ...b, notes: '', confidence: 0 as const, ...stamp }))];
 }
