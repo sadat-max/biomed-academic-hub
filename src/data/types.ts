@@ -328,6 +328,9 @@ export const INTERVIEW_CATEGORIES = [
   'Professional ethics',
   'General academic interview',
   'Teaching demonstrations',
+  'Personal and HR questions',
+  'Tanzania public service and general knowledge',
+  'Tanzania health sector and regulation',
 ] as const;
 
 export interface InterviewItem extends Base {
