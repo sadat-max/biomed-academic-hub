@@ -167,6 +167,52 @@
 @keyframes flash { 0%, 40% { box-shadow: 0 0 0 4px rgb(0 191 232 / .45); } 100% { box-shadow: 0 0 0 0 transparent; } }
 .dark .katex { color: #e2e8f0; }
 
+/* ───────── Interview study answers (MarkdownView study) ───────── */
+.study-answer { --st-accent: #006bff; --st-accent-2: #00bfe8; }
+.dark .study-answer { --st-accent: #3b9bff; --st-accent-2: #00e5ff; }
+.study-answer > :first-child { margin-top: 0; }
+.study-answer strong { color: var(--text); font-weight: 700; }
+.study-answer p strong { background: linear-gradient(transparent 62%, color-mix(in srgb, var(--st-accent-2) 22%, transparent) 0); padding: 0 .1em; }
+.study-answer .study-heading {
+  display: flex; align-items: center; gap: .45rem; margin: 1.4em 0 .5em; font-size: .78rem; font-weight: 800;
+  letter-spacing: .12em; text-transform: uppercase; color: var(--st-accent);
+}
+.study-answer .study-heading::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, color-mix(in srgb, currentColor 35%, transparent), transparent); }
+.study-answer .study-callout {
+  display: flex; gap: .7rem; align-items: flex-start; margin: 1em 0; padding: .8rem 1rem; border-width: 1px; border-left-width: 4px; border-radius: 14px;
+}
+.study-answer .study-callout p { margin: 0; }
+.study-answer .study-callout > div > :first-child { margin-top: 0; }
+.study-answer .study-callout > div > :last-child { margin-bottom: 0; }
+.study-answer .study-callout strong:first-child { background: none; padding: 0; }
+.study-answer .study-callout-icon { margin-top: .2rem; flex-shrink: 0; }
+.study-answer .study-callout[data-kind="answer"] strong:first-child { color: #1d4ed8; }
+.study-answer .study-callout[data-kind="tip"] strong:first-child { color: #b45309; }
+.study-answer .study-callout[data-kind="avoid"] strong:first-child, .study-answer .study-callout[data-kind="safety"] strong:first-child { color: #be123c; }
+.study-answer .study-callout[data-kind="key"] strong:first-child { color: #047857; }
+.study-answer .study-callout[data-kind="info"] strong:first-child { color: #6d28d9; }
+.dark .study-answer .study-callout[data-kind="answer"] strong:first-child { color: #a5f3fc; }
+.dark .study-answer .study-callout[data-kind="tip"] strong:first-child { color: #fcd34d; }
+.dark .study-answer .study-callout[data-kind="avoid"] strong:first-child, .dark .study-answer .study-callout[data-kind="safety"] strong:first-child { color: #fda4af; }
+.dark .study-answer .study-callout[data-kind="key"] strong:first-child { color: #6ee7b7; }
+.dark .study-answer .study-callout[data-kind="info"] strong:first-child { color: #c4b5fd; }
+/* Numbered lists: gradient number badges */
+.study-answer ol { list-style: none; padding-left: 0; counter-reset: st; }
+.study-answer ol > li { counter-increment: st; position: relative; padding-left: 2.3rem; margin: .55em 0; }
+.study-answer ol > li::before {
+  content: counter(st); position: absolute; left: 0; top: .05em; width: 1.55rem; height: 1.55rem; border-radius: 999px;
+  display: flex; align-items: center; justify-content: center; font-size: .75rem; font-weight: 800; color: #fff;
+  background: linear-gradient(135deg, var(--st-accent), var(--st-accent-2)); box-shadow: 0 4px 10px -4px color-mix(in srgb, var(--st-accent) 70%, transparent);
+}
+.study-answer ul > li::marker { color: var(--st-accent-2); }
+/* Tables */
+.study-answer table { border-collapse: separate; border-spacing: 0; width: 100%; border: 1px solid var(--glass-border); border-radius: 14px; overflow: hidden; }
+.study-answer thead th { background: linear-gradient(90deg, color-mix(in srgb, var(--st-accent) 14%, transparent), color-mix(in srgb, var(--st-accent-2) 10%, transparent)); color: var(--text); padding: .6rem .8rem; }
+.study-answer tbody td { padding: .55rem .8rem; border-top: 1px solid var(--glass-border); vertical-align: top; }
+.study-answer tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--st-accent) 4%, transparent); }
+.study-answer blockquote { border-left-color: var(--st-accent-2); font-style: normal; }
+.study-answer .katex-display { padding: .6rem; border-radius: 12px; background: color-mix(in srgb, var(--st-accent) 6%, transparent); overflow-x: auto; }
+
 /* Touch devices & reduced motion: no tilt, lighter blur, no continuous animation. */
 @media (hover: none) {
   .tilt.is-active { transform: none; }

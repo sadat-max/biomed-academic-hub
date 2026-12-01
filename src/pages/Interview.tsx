@@ -1,37 +1,126 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { useSearchParams } from 'react-router-dom';
-import { Brain, Pause, Play, Plus, Presentation, RotateCcw, Trash2, X } from 'lucide-react';
+import {
+  BookOpenCheck, Brain, CheckCircle2, ChevronDown, ChevronsDownUp, ChevronsUpDown, Circle, Cpu, Eye, EyeOff, FlaskConical, GraduationCap, HeartPulse,
+  Hospital, Landmark, Microscope, Pause, Pencil, Play, Plus, Presentation, RotateCcw, Scale, School, Search, StickyNote, Stethoscope, Trash2,
+  UserRound, Wrench, X, Zap,
+} from 'lucide-react';
 import { useInterview, useMocks } from '../data/hooks';
 import { create, remove, update } from '../data/repo';
 import { INTERVIEW_CATEGORIES, PLAN_STATUS, type InterviewItem, type MockSession, type PlanStatus } from '../data/types';
 import { courseLabel, useAcademic } from '../components/course';
 import { MarkdownEditor, MarkdownView } from '../components/Markdown';
-import { Button, Card, Field, Input, Modal, PageHeader, PlanBadge, Progress, Segmented, Select, Textarea, confirmDelete, cx, toast } from '../components/ui';
+import { Button, Card, Field, Input, Modal, PageHeader, PlanBadge, Progress, Ring, Segmented, Select, Textarea, confirmDelete, cx, toast } from '../components/ui';
 
 const CONF = ['Not prepared', 'Draft answer', 'Practised', 'Confident'];
 const MOCK_TEMPLATE = `## Hook (1 min)\n\n## Learning objectives\n\n## Explanation (main content)\n\n## Worked example / demonstration\n\n## Check for understanding (questions to the class)\n\n## Summary\n`;
 
-function ItemCard({ it }: { it: InterviewItem }) {
-  const [open, setOpen] = useState(false);
+/** Colour and icon per interview category, so questions are easy to scan. */
+const CAT_META: Record<string, { hex: string; icon: ReactNode }> = {
+  'Biomedical Engineering technical': { hex: '#2563eb', icon: <Stethoscope size={14} /> },
+  'Medical equipment operating principles': { hex: '#0891b2', icon: <HeartPulse size={14} /> },
+  'Electronics and instrumentation': { hex: '#7c3aed', icon: <Cpu size={14} /> },
+  'Equipment maintenance': { hex: '#ea580c', icon: <Wrench size={14} /> },
+  'Calibration and electrical safety': { hex: '#dc2626', icon: <Zap size={14} /> },
+  'Teaching methodology': { hex: '#059669', icon: <GraduationCap size={14} /> },
+  'Laboratory supervision': { hex: '#d97706', icon: <FlaskConical size={14} /> },
+  'Research methodology': { hex: '#4f46e5', icon: <Microscope size={14} /> },
+  'Professional ethics': { hex: '#be185d', icon: <Scale size={14} /> },
+  'General academic interview': { hex: '#0f766e', icon: <School size={14} /> },
+  'Teaching demonstrations': { hex: '#16a34a', icon: <Presentation size={14} /> },
+  'Personal and HR questions': { hex: '#db2777', icon: <UserRound size={14} /> },
+  'Tanzania public service and general knowledge': { hex: '#0284c7', icon: <Landmark size={14} /> },
+  'Tanzania health sector and regulation': { hex: '#10b981', icon: <Hospital size={14} /> },
+};
+const catMeta = (c: string) => CAT_META[c] ?? { hex: '#64748b', icon: <Brain size={14} /> };
+const CONF_TONE = ['#94a3b8', '#3b82f6', '#f59e0b', '#10b981'];
+
+function CategoryChip({ c }: { c: string }) {
+  const m = catMeta(c);
   return (
-    <Card id={it.id} className="p-4">
-      <div className="flex items-start gap-3">
-        <button type="button" onClick={() => setOpen(!open)} className="min-w-0 flex-1 text-left">
-          <div className="font-semibold">{it.question}</div>
-          <div className="mt-1 text-xs text-slate-500">{it.category} · {it.answer ? 'Answer drafted' : 'No answer yet'}</div>
+    <span className="inline-flex max-w-full items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[11px] font-semibold"
+      style={{ color: m.hex, background: `color-mix(in srgb, ${m.hex} 12%, transparent)`, boxShadow: `inset 0 0 0 1px color-mix(in srgb, ${m.hex} 28%, transparent)` }}>
+      {m.icon}<span className="truncate">{c}</span>
+    </span>
+  );
+}
+
+function ItemCard({ it, n, expandAll }: { it: InterviewItem; n: number; expandAll: boolean }) {
+  const [open, setOpen] = useState(expandAll);
+  const [edit, setEdit] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  useEffect(() => setOpen(expandAll), [expandAll]);
+  const m = catMeta(it.category);
+  return (
+    <Card id={it.id} className="overflow-hidden p-0" glow="cyan">
+      <span aria-hidden="true" className="absolute inset-y-0 left-0 w-1" style={{ background: `linear-gradient(${m.hex}, color-mix(in srgb, ${m.hex} 30%, transparent))` }} />
+      <div className="flex items-start gap-3 p-4 pl-5">
+        <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl text-xs font-extrabold text-white shadow-sm" style={{ background: `linear-gradient(135deg, ${m.hex}, color-mix(in srgb, ${m.hex} 60%, #00bfe8))` }}>{n}</span>
+        <button type="button" onClick={() => setOpen(!open)} aria-expanded={open} className="min-w-0 flex-1 text-left focus-ring rounded-lg">
+          <CategoryChip c={it.category} />
+          <div className="mt-1.5 text-[15px] font-bold leading-snug text-ink dark:text-white">{it.question}</div>
+          <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[11px] font-medium">
+            <span className={cx('inline-flex items-center gap-1', it.answer.trim() ? 'text-emerald-600 dark:text-emerald-300' : 'text-slate-400')}>
+              {it.answer.trim() ? <CheckCircle2 size={12} /> : <Circle size={12} />}{it.answer.trim() ? 'Answer ready' : 'No answer yet'}
+            </span>
+            <span className="inline-flex items-center gap-1" style={{ color: CONF_TONE[it.confidence] }}><span className="h-1.5 w-1.5 rounded-full" style={{ background: CONF_TONE[it.confidence] }} />{CONF[it.confidence]}</span>
+          </div>
         </button>
-        <Select aria-label="Confidence" value={String(it.confidence)} onChange={(e) => update('interview', it.id, { confidence: Number(e.target.value) })} className="!w-auto !py-1 !text-xs"
-          options={CONF.map((c, i) => ({ value: String(i), label: c }))} />
-        <button type="button" aria-label="Delete question" onClick={async () => { if (confirmDelete('this interview question')) { await remove('interview', it.id); toast('Deleted'); } }} className="p-1 text-slate-400 hover:text-rose-600"><Trash2 size={15} /></button>
+        <ChevronDown size={18} className={cx('mt-2 shrink-0 text-slate-400 transition-transform', open && 'rotate-180')} />
       </div>
-      <div className="mt-2 flex gap-1">{[0, 1, 2, 3].map((i) => <span key={i} className={cx('h-1.5 flex-1 rounded-full', i < it.confidence ? 'bg-emerald-500' : 'bg-slate-200 dark:bg-white/[.07]')} />)}</div>
+
       {open && (
-        <div className="mt-4 space-y-3">
-          <Field label="Question"><Input defaultValue={it.question} onBlur={(e) => update('interview', it.id, { question: e.target.value })} /></Field>
-          <div><div className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-500">My answer</div>
-            <MarkdownEditor value={it.answer} onSave={(v) => update('interview', it.id, { answer: v })} minHeight={140} defaultMode="write" /></div>
-          <Field label="Personal notes"><Textarea defaultValue={it.notes} onBlur={(e) => update('interview', it.id, { notes: e.target.value })} /></Field>
+        <div className="border-t border-[color:var(--glass-border)] px-4 pb-4 pt-3 sm:px-5">
+          {/* toolbar */}
+          <div className="mb-3 flex flex-wrap items-center gap-2">
+            <Segmented value={edit ? 'edit' : 'study'} onChange={(v) => setEdit(v === 'edit')}
+              options={[{ value: 'study', label: 'Study view', icon: <BookOpenCheck size={13} /> }, { value: 'edit', label: 'Edit', icon: <Pencil size={13} /> }]} />
+            {!edit && (
+              <Button size="sm" variant={hidden ? 'primary' : 'ghost'} onClick={() => setHidden(!hidden)}>
+                {hidden ? <><Eye size={14} />Reveal answer</> : <><EyeOff size={14} />Test yourself</>}
+              </Button>
+            )}
+            <div className="ml-auto flex items-center gap-1">
+              <span className="mr-1 hidden text-[11px] font-semibold text-slate-500 sm:inline">My confidence:</span>
+              {CONF.map((c, i) => (
+                <button key={c} type="button" title={c} aria-label={`Confidence: ${c}`} aria-pressed={it.confidence === i} onClick={() => update('interview', it.id, { confidence: i })}
+                  className={cx('rounded-full px-2 py-1 text-[11px] font-semibold transition focus-ring', it.confidence === i ? 'text-white shadow-sm' : 'text-slate-500 hover:bg-white/70 dark:text-slate-400 dark:hover:bg-white/[.06]')}
+                  style={it.confidence === i ? { background: CONF_TONE[i] } : undefined}>{c}</button>
+              ))}
+              <button type="button" aria-label="Delete question" onClick={async () => { if (confirmDelete('this interview question')) { await remove('interview', it.id); toast('Deleted'); } }} className="ml-1 rounded-lg p-1.5 text-slate-400 hover:bg-rose-500/10 hover:text-rose-600"><Trash2 size={15} /></button>
+            </div>
+          </div>
+
+          {edit ? (
+            <div className="space-y-3">
+              <Field label="Question"><Input defaultValue={it.question} onBlur={(e) => update('interview', it.id, { question: e.target.value })} /></Field>
+              <div><div className="mb-1 text-xs font-semibold uppercase tracking-wide text-slate-500">My answer (Markdown)</div>
+                <MarkdownEditor value={it.answer} onSave={(v) => update('interview', it.id, { answer: v })} minHeight={260} defaultMode="split" /></div>
+              <Field label="Personal notes"><Textarea defaultValue={it.notes} onBlur={(e) => update('interview', it.id, { notes: e.target.value })} /></Field>
+            </div>
+          ) : (
+            <div className="space-y-3">
+              <div className="relative">
+                <div className={cx('reading-surface rounded-[18px] px-5 py-4 transition sm:px-6 sm:py-5', hidden && 'pointer-events-none select-none blur-md')}>
+                  {it.answer.trim() ? <MarkdownView content={it.answer} study className="prose-sm sm:prose-base" />
+                    : <p className="text-sm italic text-slate-400">No answer yet. Switch to <b>Edit</b> to write one.</p>}
+                </div>
+                {hidden && (
+                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 rounded-[18px] text-center">
+                    <p className="max-w-xs text-sm font-semibold text-ink dark:text-white">Answer hidden. Say your answer out loud first, then check it.</p>
+                    <Button variant="primary" size="sm" onClick={() => setHidden(false)}><Eye size={14} />Reveal answer</Button>
+                  </div>
+                )}
+              </div>
+              {it.notes.trim() && (
+                <div className="flex gap-2.5 rounded-[14px] border border-amber-400/30 bg-amber-300/10 px-4 py-3 text-sm">
+                  <StickyNote size={16} className="mt-0.5 shrink-0 text-amber-600 dark:text-amber-300" />
+                  <div className="min-w-0 whitespace-pre-wrap"><b className="text-amber-700 dark:text-amber-200">My notes: </b>{it.notes}</div>
+                </div>
+              )}
+            </div>
+          )}
         </div>
       )}
     </Card>
@@ -94,12 +183,17 @@ export function InterviewPage() {
   const [sp, setSp] = useSearchParams();
   const [tab, setTab] = useState<'questions' | 'mock'>('questions');
   const [cat, setCat] = useState('');
+  const [q, setQ] = useState('');
+  const [expandAll, setExpandAll] = useState(false);
   const [newQ, setNewQ] = useState({ category: INTERVIEW_CATEGORIES[0] as string, question: '' });
   const [mockOpen, setMockOpen] = useState<MockSession | 'new' | null>(null);
   const [present, setPresent] = useState<MockSession | null>(null);
   useEffect(() => { if (sp.get('new')) { setTab('questions'); sp.delete('new'); setSp(sp, { replace: true }); setTimeout(() => document.getElementById('new-iq')?.focus(), 50); } }, [sp, setSp]);
   const avg = items.length ? Math.round((items.reduce((s, i) => s + i.confidence, 0) / (items.length * 3)) * 100) : 0;
-  const shown = items.filter((i) => !cat || i.category === cat);
+  const ql = q.trim().toLowerCase();
+  const shown = items
+    .filter((i) => (!cat || i.category === cat) && (!ql || i.question.toLowerCase().includes(ql) || i.answer.toLowerCase().includes(ql)))
+    .sort((a, b) => INTERVIEW_CATEGORIES.indexOf(a.category as never) - INTERVIEW_CATEGORIES.indexOf(b.category as never) || a.createdAt - b.createdAt);
   const add = async () => { if (!newQ.question.trim()) return; await create('interview', { ...newQ, question: newQ.question.trim(), answer: '', notes: '', confidence: 0 }, 'iv'); setNewQ({ ...newQ, question: '' }); toast('Question added'); };
   return (
     <div>
@@ -109,17 +203,32 @@ export function InterviewPage() {
       {tab === 'questions' ? (
         <div className="grid gap-5 lg:grid-cols-[280px_1fr]">
           <div className="space-y-4">
-            <Card className="p-4">
+            <Card className="p-4" glow="emerald">
               <div className="text-xs font-bold uppercase tracking-wide text-slate-500">Overall readiness</div>
-              <div className="mt-2 text-3xl font-bold">{avg}%</div>
-              <Progress value={avg} color="bg-emerald-500" className="mt-2" />
-              <p className="mt-2 text-[11px] text-slate-500">Average of your self-rated confidence across {items.length} questions.</p>
+              <div className="mt-3 flex items-center gap-4">
+                <Ring value={avg} size={84} stroke={9} color="#10b981"><span className="text-lg font-extrabold">{avg}%</span></Ring>
+                <ul className="min-w-0 flex-1 space-y-1 text-[11px]">
+                  {CONF.map((c, i) => (
+                    <li key={c} className="flex items-center gap-1.5"><span className="h-2 w-2 shrink-0 rounded-full" style={{ background: CONF_TONE[i] }} /><span className="flex-1 truncate text-slate-600 dark:text-slate-300">{c}</span><b>{items.filter((x) => x.confidence === i).length}</b></li>
+                  ))}
+                </ul>
+              </div>
+              <Progress value={avg} color="bg-emerald-500" className="mt-3" label="Interview readiness" />
+              <p className="mt-2 text-[11px] text-slate-500">Average of your self-rated confidence across {items.length} questions. Rate each answer as you revise.</p>
             </Card>
             <Card className="p-2">
               <button type="button" onClick={() => setCat('')} className={cx('w-full rounded-lg px-3 py-1.5 text-left text-sm', !cat ? 'bg-blue-50 font-semibold text-blue-700 dark:bg-blue-500/15 dark:text-blue-200' : 'hover:bg-slate-50 dark:hover:bg-white/[.05]')}>All categories ({items.length})</button>
               {INTERVIEW_CATEGORIES.map((c) => {
                 const cs = items.filter((i) => i.category === c);
-                return <button key={c} type="button" onClick={() => setCat(c)} className={cx('flex w-full items-center justify-between rounded-lg px-3 py-1.5 text-left text-sm', cat === c ? 'bg-blue-50 font-semibold text-blue-700 dark:bg-blue-500/15 dark:text-blue-200' : 'hover:bg-slate-50 dark:hover:bg-white/[.05]')}><span className="truncate">{c}</span><span className="text-xs text-slate-400">{cs.length}</span></button>;
+                const mt = catMeta(c);
+                return (
+                  <button key={c} type="button" onClick={() => setCat(c)} title={c}
+                    className={cx('flex w-full items-center gap-2 rounded-lg px-3 py-1.5 text-left text-sm transition', cat === c ? 'font-semibold' : 'hover:bg-white/60 dark:hover:bg-white/[.05]')}
+                    style={cat === c ? { color: mt.hex, background: `color-mix(in srgb, ${mt.hex} 12%, transparent)` } : undefined}>
+                    <span className="shrink-0" style={{ color: mt.hex }}>{mt.icon}</span>
+                    <span className="min-w-0 flex-1 truncate">{c}</span><span className="text-xs text-slate-400">{cs.length}</span>
+                  </button>
+                );
               })}
             </Card>
           </div>
@@ -129,8 +238,16 @@ export function InterviewPage() {
               <Input id="new-iq" value={newQ.question} onChange={(e) => setNewQ({ ...newQ, question: e.target.value })} onKeyDown={(e) => e.key === 'Enter' && add()} placeholder="Add an interview question…" className="flex-1 !py-1.5" aria-label="New interview question" />
               <Button variant="primary" onClick={add}><Plus size={15} />Add</Button>
             </Card>
-            {shown.map((it) => <ItemCard key={it.id} it={it} />)}
-            {!shown.length && <p className="text-sm text-slate-500">No questions in this category yet.</p>}
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="relative min-w-[200px] flex-1">
+                <Search size={15} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search questions and answers…" className="!pl-9" aria-label="Search interview questions" />
+              </div>
+              <Button size="sm" onClick={() => setExpandAll(!expandAll)}>{expandAll ? <><ChevronsDownUp size={14} />Collapse all</> : <><ChevronsUpDown size={14} />Expand all</>}</Button>
+              <span className="text-xs text-slate-500">{shown.length} question{shown.length === 1 ? '' : 's'}</span>
+            </div>
+            {shown.map((it, i) => <ItemCard key={it.id} it={it} n={i + 1} expandAll={expandAll} />)}
+            {!shown.length && <p className="text-sm text-slate-500">No questions match.</p>}
           </div>
         </div>
       ) : (
