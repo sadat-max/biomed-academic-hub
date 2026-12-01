@@ -257,7 +257,7 @@ function PillNav() {
         const on = active === it.to;
         return (
           <Link key={it.to} to={it.to} aria-current={on ? 'page' : undefined} title={it.label} onMouseEnter={() => setHover(it.to)} onFocus={() => setHover(it.to)}
-            className={cx('relative isolate flex h-10 items-center gap-2 rounded-full px-3 text-[13px] font-semibold transition-colors duration-200 focus-ring xl:px-4',
+            className={cx('relative isolate flex h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-full px-3 text-[13px] font-semibold transition-colors duration-200 focus-ring min-[1440px]:px-4',
               on ? 'text-white' : 'text-slate-600 hover:text-ink dark:text-slate-300 dark:hover:text-white')}>
             {hover === it.to && !on && (
               <motion.span layoutId="pill-hover" transition={LIQUID} className="absolute inset-0 -z-10 rounded-full bg-white/70 ring-1 ring-inset ring-blue-500/10 dark:bg-white/[.07] dark:ring-white/10" />
@@ -270,7 +270,7 @@ function PillNav() {
                 className="absolute inset-0 -z-10 rounded-full bg-gradient-to-r from-[#006BFF] via-[#2563EB] to-[#00A6E8] shadow-[0_6px_20px_-6px_rgba(0,107,255,.7)] dark:from-[#007BFF] dark:via-[#3B5BFF] dark:to-[#00C8F0] dark:shadow-[0_0_0_1px_rgba(0,229,255,.35),0_6px_24px_-4px_rgba(0,123,255,.8)]" />
             </>}
             <span className="shrink-0">{it.icon}</span>
-            <span className="hidden xl:inline">{it.label}</span>
+            <span className="hidden min-[1360px]:inline">{it.label}</span>
           </Link>
         );
       })}
@@ -321,15 +321,15 @@ export function Topbar({ onMenu }: { onMenu: () => void }) {
         <PillNav />
         <div className="min-w-0 flex-1" />
         <button type="button" onClick={() => setPalette(true)} aria-label="Search (Ctrl+K)"
-          className="flex h-10 items-center gap-2 rounded-full border border-[color:var(--glass-border)] bg-white/50 px-3 text-sm text-slate-400 transition hover:border-blue-400/50 hover:text-slate-600 focus-ring dark:bg-night-950/40 dark:hover:border-cyan-300/40 dark:hover:shadow-[0_0_18px_-6px_rgba(0,229,255,.5)] 2xl:w-64">
-          <Search size={16} /><span className="hidden flex-1 text-left 2xl:block">Search the hub…</span>
-          <kbd className="hidden rounded-md border border-[color:var(--glass-border)] px-1.5 text-[10px] font-semibold text-slate-500 2xl:block">Ctrl K</kbd>
+          className="flex h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-[color:var(--glass-border)] bg-white/50 px-3 text-sm text-slate-400 transition hover:border-blue-400/50 hover:text-slate-600 focus-ring dark:bg-night-950/40 dark:hover:border-cyan-300/40 dark:hover:shadow-[0_0_18px_-6px_rgba(0,229,255,.5)] min-[1760px]:w-64">
+          <Search size={16} /><span className="hidden flex-1 text-left min-[1760px]:block">Search the hub…</span>
+          <kbd className="hidden rounded-md border border-[color:var(--glass-border)] px-1.5 text-[10px] font-semibold text-slate-500 min-[1760px]:block">Ctrl K</kbd>
         </button>
 
         <Dropdown open={menu === 'add'} setOpen={setM('add')} width="w-60" button={
           <button type="button" onClick={() => setMenu(menu === 'add' ? '' : 'add')} aria-haspopup="menu" aria-expanded={menu === 'add'}
-            className="btn-liquid inline-flex h-10 items-center gap-1.5 rounded-full bg-gradient-to-r from-[#006BFF] to-[#00A6E8] px-3 text-sm font-semibold text-white shadow-[0_6px_18px_-6px_rgba(0,107,255,.7)] transition hover:-translate-y-px active:scale-95 focus-ring dark:from-[#007BFF] dark:to-[#00C8F0]">
-            <Plus size={17} /><span className="hidden 2xl:inline">Quick Add</span>
+            className="btn-liquid inline-flex h-10 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full bg-gradient-to-r from-[#006BFF] to-[#00A6E8] px-3 text-sm font-semibold text-white shadow-[0_6px_18px_-6px_rgba(0,107,255,.7)] transition hover:-translate-y-px active:scale-95 focus-ring dark:from-[#007BFF] dark:to-[#00C8F0]">
+            <Plus size={17} /><span className="hidden min-[1600px]:inline">Quick Add</span>
           </button>}>
           <div className="p-1.5" role="menu">
             {quick.map(([label, icon, to]) => (
@@ -387,9 +387,9 @@ export function Topbar({ onMenu }: { onMenu: () => void }) {
 
         <Dropdown open={menu === 'profile'} setOpen={setM('profile')} width="w-64" button={
           <button type="button" onClick={() => setMenu(menu === 'profile' ? '' : 'profile')} aria-label="Profile menu" aria-haspopup="menu"
-            className="flex items-center gap-2 rounded-full p-1 transition hover:bg-white/70 focus-ring dark:hover:bg-white/[.07] 2xl:pr-3">
+            className="flex items-center gap-2 rounded-full p-1 transition hover:bg-white/70 focus-ring dark:hover:bg-white/[.07] min-[1920px]:pr-3">
             <ProfileAvatar size={34} />
-            <span className="hidden text-left leading-tight 2xl:block">
+            <span className="hidden whitespace-nowrap text-left leading-tight min-[1920px]:block">
               <span className="block text-xs font-semibold text-ink dark:text-white">{profileName}</span>
               <span className="block text-[10px] text-slate-500">{profileRole}</span>
             </span>
