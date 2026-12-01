@@ -5,7 +5,7 @@ import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 import katex from 'katex';
 import {
-  Bold, Code2, Columns2, Eye, Heading2, ImagePlus, Italic, Link2, List, ListOrdered, PenLine, Quote, Sigma, Table2, Video,
+  Bold, Code2, Columns2, Eye, Heading2, ImagePlus, Info, Italic, Lightbulb, Link2, List, ListOrdered, PenLine, Quote, ShieldAlert, Sigma, Sparkles, Table2, Target, TriangleAlert, Video,
 } from 'lucide-react';
 import { getFile, saveFile } from '../data/repo';
 import { cx, Segmented, toast } from './ui';
@@ -42,11 +42,52 @@ function youtubeId(url: string) {
   return m?.[1];
 }
 
-export function MarkdownView({ content, className, compact }: { content: string; className?: string; compact?: boolean }) {
+// ─── Study callouts: paragraphs that start with a bold label ("**Tip:** …") become coloured callout boxes ───
+type CalloutKind = 'answer' | 'tip' | 'avoid' | 'key' | 'safety' | 'info';
+const CALLOUT_RULES: [RegExp, CalloutKind][] = [
+  [/^(model answer|suggested|how to structure|use star|structure)/, 'answer'],
+  [/^(tip|tips|presentation tips)/, 'tip'],
+  [/^(avoid|do not|errors|limitations|errors and limitations|challenges)/, 'avoid'],
+  [/^(close with|key|simple rule|in short|show|always ask)/, 'key'],
+  [/^(safety|main safety)/, 'safety'],
+  [/^(why it matters|importance|link to|biomedical engineer|in practice|good practice|example|also|benefits|use:|key idea)/, 'info'],
+];
+export const CALLOUT_STYLE: Record<CalloutKind, { box: string; label: string; icon: ReactNode }> = {
+  answer: { box: 'border-blue-500/25 bg-blue-500/[.06] dark:border-cyan-300/25 dark:bg-cyan-300/[.06]', label: 'text-blue-700 dark:text-cyan-200', icon: <Sparkles size={15} /> },
+  tip: { box: 'border-amber-500/30 bg-amber-400/[.09] dark:border-amber-300/25 dark:bg-amber-300/[.07]', label: 'text-amber-700 dark:text-amber-200', icon: <Lightbulb size={15} /> },
+  avoid: { box: 'border-rose-500/25 bg-rose-500/[.06] dark:border-rose-300/25 dark:bg-rose-400/[.07]', label: 'text-rose-700 dark:text-rose-200', icon: <TriangleAlert size={15} /> },
+  key: { box: 'border-emerald-500/30 bg-emerald-500/[.07] dark:border-emerald-300/25 dark:bg-emerald-300/[.07]', label: 'text-emerald-700 dark:text-emerald-200', icon: <Target size={15} /> },
+  safety: { box: 'border-rose-500/30 bg-rose-500/[.07] dark:border-rose-300/30 dark:bg-rose-400/[.08]', label: 'text-rose-700 dark:text-rose-200', icon: <ShieldAlert size={15} /> },
+  info: { box: 'border-violet-500/25 bg-violet-500/[.06] dark:border-violet-300/25 dark:bg-violet-400/[.07]', label: 'text-violet-700 dark:text-violet-200', icon: <Info size={15} /> },
+};
+type HastNode = { type: string; tagName?: string; value?: string; children?: HastNode[] };
+const hastText = (n?: HastNode): string => (!n ? '' : n.type === 'text' ? n.value ?? '' : (n.children ?? []).map(hastText).join(''));
+function calloutKind(label: string): CalloutKind | null {
+  const l = label.toLowerCase().replace(/[:*]/g, '').trim();
+  for (const [re, k] of CALLOUT_RULES) if (re.test(l)) return k;
+  return null;
+}
+function StudyParagraph({ node, children }: { node?: HastNode; children?: ReactNode }) {
+  const kids = (node?.children ?? []).filter((c) => !(c.type === 'text' && !c.value?.trim()));
+  const first = kids[0];
+  if (first?.tagName === 'strong') {
+    const label = hastText(first);
+    // A paragraph that is only a bold label acts as a section heading.
+    if (kids.length === 1) {
+      const k = calloutKind(label);
+      return <h4 className={cx('study-heading', k && CALLOUT_STYLE[k].label)}>{k && CALLOUT_STYLE[k].icon}<span>{label.replace(/:$/, '')}</span></h4>;
+    }
+    const k = calloutKind(label);
+    if (k) return <div data-kind={k} className={cx('study-callout', CALLOUT_STYLE[k].box)}><span className={cx('study-callout-icon', CALLOUT_STYLE[k].label)}>{CALLOUT_STYLE[k].icon}</span><div className="min-w-0 flex-1">{children}</div></div>;
+  }
+  return <p>{children}</p>;
+}
+
+export function MarkdownView({ content, className, compact, study }: { content: string; className?: string; compact?: boolean; study?: boolean }) {
   if (!content?.trim()) return <p className="text-sm italic text-slate-400 dark:text-slate-500">Nothing here yet.</p>;
   return (
     <div className={cx('prose prose-slate max-w-none dark:prose-invert prose-headings:scroll-mt-24 prose-headings:font-bold prose-a:text-blue-600 dark:prose-a:text-blue-400 prose-table:text-sm prose-img:mx-auto prose-pre:bg-slate-900 prose-code:before:content-none prose-code:after:content-none',
-      compact ? 'prose-sm' : 'prose-base leading-relaxed', className)}>
+      compact ? 'prose-sm' : 'prose-base leading-relaxed', study && 'study-answer', className)}>
       <ReactMarkdown
         remarkPlugins={[remarkGfm, remarkMath]}
         rehypePlugins={[rehypeKatex]}
@@ -64,6 +105,7 @@ export function MarkdownView({ content, className, compact }: { content: string;
             return <img src={s} alt={alt ?? ''} />;
           },
           table: ({ children }) => <div className="overflow-x-auto"><table>{children}</table></div>,
+          ...(study ? { p: ({ node, children }: { node?: unknown; children?: ReactNode }) => <StudyParagraph node={node as HastNode}>{children}</StudyParagraph> } : {}),
         }}
       >
         {content}
